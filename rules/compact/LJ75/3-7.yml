@@ -1,7 +1,8 @@
 reference: 'Pap15'
+original: ['LJ75']
 region: 'simplex'
 dim: 2
-degree: 2
+degree: 3
 quality: 'PB'
 accuracy: '2.82842712474619029094924371747766e-33'
 orbits: [1, 2, 0, 0]

@@ -1,0 +1,15 @@
+[deps]
+BibFormatter = "4e8691f6-bd88-4c22-a28c-d5957cb74d98"
+BibInternal = "2027ae74-3657-4b95-ae00-e2f7d55c3e64"
+BibParser = "13533e5b-e1c2-4e57-8cef-cac5e52f6474"
+FiniteElementQuadratureRules = "71eef4e9-2bb4-491b-8481-b9d297660189"
+OteraEngine = "b2d7f28f-acd6-4007-8b26-bc27716e5513"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+YAML = "ddb6d928-2868-570f-bddf-ab3f9cf99eb6"
+
+[sources]
+BibFormatter = {rev = "main", url = "https://github.com/spraetor/BibFormatter.jl"}
+FiniteElementQuadratureRules = {path = "../.."}
+
+[compat]
+julia = "1.11"

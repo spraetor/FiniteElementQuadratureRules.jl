@@ -124,7 +124,7 @@ Convert the given `QuadratureRule` into a Dict for exporting into a YAML file.
 The optional parameter `reference` refers to a bibtex key used to reference a publication
 where the quadrature rule is extracted from.
 """
-function Base.Dict(qr::QuadratureRule; reference::String="unknown", precision::Int=32, extra_fields::AbstractDict=Dict())
+function Base.Dict(qr::QuadratureRule; reference::String="unknown", original=nothing, note=nothing, precision::Int=32, extra_fields::AbstractDict=Dict())
   coordinates = [ [@sprintf("%0.*e", precision, pᵢ) for pᵢ in p] for p in qr.points ]
   weights = String[ @sprintf("%0.*e", precision,w) for w in qr.weights ]
   rounded = Dict(
@@ -136,7 +136,12 @@ function Base.Dict(qr::QuadratureRule; reference::String="unknown", precision::I
     "weights" => weights,
     "properties" => String[ string(prop) for prop in qr.properties ],
   )
-  rounded_accuracy = quadratureAccuracy(QuadratureRule(BigFloat, rounded))
+  rounded_qr = QuadratureRule(BigFloat, rounded)
+  # evaluate the accuracy on the reference element the rule is defined on
+  P = eltype(rounded_qr.points)
+  rounded_qr = QuadratureRule(ReferenceElement{domaintype(qr),BigFloat,P}(qr.ref), qr.degree,
+    rounded_qr.points, rounded_qr.weights, rounded_qr.properties)
+  rounded_accuracy = quadratureAccuracy(rounded_qr)
 
   data = Dict{String,Any}(string(k) => v for (k, v) in pairs(extra_fields))
   data["reference"] = reference
@@ -148,7 +153,7 @@ function Base.Dict(qr::QuadratureRule; reference::String="unknown", precision::I
   data["properties"] = String[ string(prop) for prop in qr.properties ]
   data["coordinates"] = coordinates
   data["weights"] = weights
-  data
+  _set_attribution!(data, original, note)
 end
 
 _yaml_quote(s::AbstractString) = "'$(replace(s, "'" => "''"))'"
@@ -161,12 +166,12 @@ function _write_yaml_scalar(io::IO, key::AbstractString, value)
   end
 end
 
-function _write_yaml_inline_array(io::IO, key::AbstractString, values::AbstractVector)
+function _write_yaml_inline_array(io::IO, key::AbstractString, values::AbstractVector; quote_strings::Bool=false)
   write(io, "$(key): [")
   for (i, value) in enumerate(values)
     i > 1 && write(io, ", ")
     if value isa AbstractString
-      write(io, string(value))
+      write(io, quote_strings ? _yaml_quote(value) : string(value))
     else
       write(io, string(value))
     end
@@ -215,7 +220,20 @@ end
 function write_file(file::AbstractString, data::AbstractDict)
   written = Set{String}()
   open(file, "w") do io
-    for key in ("reference", "region", "dim", "degree", "quality", "accuracy")
+    if haskey(data, "reference")
+      _write_yaml_scalar(io, "reference", data["reference"])
+      push!(written, "reference")
+    end
+    if haskey(data, "original")
+      original = _original_list(data["original"])
+      isempty(original) || _write_yaml_inline_array(io, "original", original; quote_strings=true)
+      push!(written, "original")
+    end
+    if haskey(data, "note")
+      isnothing(data["note"]) || _write_yaml_scalar(io, "note", string(data["note"]))
+      push!(written, "note")
+    end
+    for key in ("region", "dim", "degree", "quality", "accuracy")
       haskey(data, key) || continue
       _write_yaml_scalar(io, key, data[key])
       push!(written, key)
@@ -244,8 +262,8 @@ function write_file(file::AbstractString, data::AbstractDict)
   end
 end
 
-function write_file(file::AbstractString, qr::QuadratureRule; reference::String="unknown", precision::Integer=50, extra_fields::AbstractDict=Dict())
-  write_file(file, Dict(qr; reference, precision, extra_fields))
+function write_file(file::AbstractString, qr::QuadratureRule; reference::String="unknown", original=nothing, note=nothing, precision::Integer=50, extra_fields::AbstractDict=Dict())
+  write_file(file, Dict(qr; reference, original, note, precision, extra_fields))
 end
 
 """

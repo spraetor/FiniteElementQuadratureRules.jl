@@ -2,14 +2,7 @@ using FiniteElementQuadratureRules
 using YAML: load_file
 using Base: Filesystem
 
-const RESERVED_YAML_FIELDS = Set([
-  "reference", "region", "dim", "degree", "quality", "accuracy",
-  "properties", "coordinates", "weights", "orbits", "positions",
-])
-
-function _extra_yaml_fields(data::AbstractDict)
-  Dict{String,Any}(string(k) => v for (k, v) in pairs(data) if !(string(k) in RESERVED_YAML_FIELDS))
-end
+_extra_yaml_fields(data::AbstractDict) = metadata_fields(data)
 
 function compact_rule_files(dir::AbstractString=joinpath(@__DIR__, "compact"))
   files = String[]

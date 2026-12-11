@@ -1,4 +1,5 @@
 reference: 'Pap15'
+original: ['Str71']
 region: 'simplex'
 dim: 2
 degree: 1

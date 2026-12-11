@@ -94,10 +94,56 @@ using BibInternal
 using BibParser
 using OteraEngine
 
-generate("ext/dune.templ.hh", "rules/compact/CCGV22/", "dune/"; precision=80)
+generate("ext/dune.templ.hh", "rules/compact/CCGV22/", "dune/"; refOut=duneReferenceElement, precision=64)
 ```
 
 This creates one output file per domain in `dune/` (e.g. `triangle.hh`, `tetrahedron.hh`).
+
+Every rule is verified before and after the transformation to the target reference
+element (sum of weights and exactness for all polynomials up to the rule's degree).
+Rules that fail are skipped and listed in a summary; pass `strict=true` to turn failures
+into an error.
+
+### Rule selection for dune-geometry
+The simplex headers for dune-geometry are generated from the whole database with the
+following policy:
+
+```julia
+generate("ext/dune.templ.hh", "rules/compact", "generated/dune";
+  refOut = duneReferenceElement,
+  filter = qr -> :positive in qr.properties && :inside in qr.properties,  # PI rules only
+  precision = 64)
+```
+
+- Only rules with positive weights and all points strictly inside the element (quality `PI`)
+  are considered.
+- For each degree the rule with the fewest points is selected (see `default_chooser`).
+- Among rules with the same number of points, the oldest publication wins: the earliest
+  year among the original publications (`original`), falling back to the year of `reference`.
+- Remaining ties are broken by the file path, so the output is deterministic.
+- If a rule of higher degree needs at most as many points, it is used for the lower degree
+  as well (`prefer_higher_degree=true`), e.g. the 14-point degree-5 rule on the tetrahedron
+  also serves degree 4. The generated `switch` falls through to that rule.
+
+## Attribution of rules
+Each rule file names the publication its coefficients are taken from (`reference`).
+Many rules were first published in older papers and later repeated, often with more
+digits, in newer ones. The original authors are credited with two optional fields:
+
+```yaml
+reference: 'WV15'            # source of the coefficients stored in this file
+original: ['Dun85b']         # first publication(s) of this rule
+note: 'refined in 256-bit BigFloat, stored with 64 digits'  # free text
+```
+
+- `original` is a list of bibtex keys from `references.bib`, because some rules were found
+  independently in several papers. A missing `original` means "not known yet".
+- Adding an original publication only changes comments in generated code, never coefficients.
+- Rules with the same orbits and the same values (after rounding) are the same rule.
+- Generated code writes `Rule from: <original>` and `Coefficients from: <reference>`, or
+  only `Source: <reference>` if no (different) original publication is known.
+- Use `metadata_fields(data)` as `extra_fields` when re-writing a rule, so that
+  `original`, `note` and any other extra fields are preserved.
 
 ## Optional: improve rule accuracy
 Accuracy optimization is an additional feature. It is useful when a published rule has limited printed precision and you need a high-precision variant.

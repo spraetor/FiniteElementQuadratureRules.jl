@@ -58,8 +58,13 @@ namespace Dune {
       {%- let coordinates = rule["coordinates"], weights = rule["weights"] %}
       {%- let npoints = length(coordinates) %}
         // dim = {{ dim }}, order = {{ rule["degree"] }}, npoints = {{ npoints }}, properties = {{ rule["properties"] }}
-        {%- if haskey(rule, "reference") %}
-        // Source: {{ rule["reference"] }}
+        {%- if isempty(rule["original"]) %}
+        // Source: {{ rule["reference"] }}{% if !isnothing(rule["note"]) %}  [{{ rule["note"] }}]{% end %}
+        {%- else %}
+        {%- for (k,orig) in enumerate(rule["original"]) %}
+        // {% if k == 1 %}Rule from: {% else %}           {% end %}{{ orig }}
+        {%- end %}
+        // Coefficients from: {{ rule["reference"] }}{% if !isnothing(rule["note"]) %}  [{{ rule["note"] }}]{% end %}
         {%- end %}
         this->delivered_order = {{ rule["degree"] }};
         this->resize({{ npoints }});

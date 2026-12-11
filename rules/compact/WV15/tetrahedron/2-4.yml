@@ -1,4 +1,5 @@
 reference: 'WV15'
+original: ['Str71']
 region: 'simplex'
 dim: 3
 degree: 2

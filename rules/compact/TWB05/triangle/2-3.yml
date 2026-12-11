@@ -1,4 +1,5 @@
 reference: 'TWB05'
+original: ['Str71']
 region: 'simplex'
 dim: 2
 degree: 2

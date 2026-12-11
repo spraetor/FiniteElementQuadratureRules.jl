@@ -222,6 +222,58 @@ let
   end
 end
 
+@testset "Attribution round trip" begin
+  cqr = CompactQuadratureRuleWithWeights(tri, 1, [0,1,0], F[0.0], F[1/3])
+  mktempdir() do dir
+    # without `original`: no attribution fields are written
+    path = joinpath(dir, "plain.yml")
+    write_file(path, cqr; reference="TEST")
+    data = YAML.load_file(path)
+    @test !haskey(data, "original")
+    @test !haskey(data, "note")
+    @test original_references(data) == String[]
+    @test rule_reference(data) == "TEST"
+
+    path2 = joinpath(dir, "plain2.yml")
+    rule = CompactQuadratureRuleWithWeights(BigFloat, data)
+    write_file(path2, rule; reference=rule_reference(data), extra_fields=metadata_fields(data))
+    @test read(path, String) == read(path2, String)
+
+    # with `original`, `note`, and an unknown key
+    path = joinpath(dir, "attributed.yml")
+    write_file(path, cqr; reference="TEST", original=["Str71", "LJ75"], note="refined",
+      extra_fields=Dict("custom" => "keep me"))
+    text = read(path, String)
+    @test startswith(text, "reference: 'TEST'\noriginal: ['Str71', 'LJ75']\nnote: 'refined'\n")
+    data = YAML.load_file(path)
+    @test original_references(data) == ["Str71", "LJ75"]
+    @test data["note"] == "refined"
+    @test data["custom"] == "keep me"
+    @test metadata_fields(data) == Dict{String,Any}("original" => ["Str71", "LJ75"], "note" => "refined", "custom" => "keep me")
+
+    # read -> write keeps all metadata, byte for byte
+    path2 = joinpath(dir, "attributed2.yml")
+    rule = CompactQuadratureRuleWithWeights(BigFloat, data)
+    write_file(path2, rule; reference=rule_reference(data), extra_fields=metadata_fields(data))
+    @test read(path, String) == read(path2, String)
+
+    # same for compact rules without weights
+    cqr2 = CompactQuadratureRule(tri, 1, [0,1,0], F[0.0])
+    path3 = joinpath(dir, "noweights.yml")
+    write_file(path3, cqr2; reference="TEST", original="Str71")
+    data3 = YAML.load_file(path3)
+    @test original_references(data3) == ["Str71"]
+    path4 = joinpath(dir, "noweights2.yml")
+    write_file(path4, CompactQuadratureRule(BigFloat, data3); reference=rule_reference(data3), extra_fields=metadata_fields(data3))
+    @test read(path3, String) == read(path4, String)
+
+    # an explicit empty `original` removes the field
+    path5 = joinpath(dir, "removed.yml")
+    write_file(path5, rule; reference="TEST", original=String[], extra_fields=metadata_fields(data))
+    @test !haskey(YAML.load_file(path5), "original")
+  end
+end
+
 let
   # Solver kwargs should be forwarded to the selected LM constructor.
   cqr = CompactQuadratureRule(tri, 1, [0,1,0], F[0.0])

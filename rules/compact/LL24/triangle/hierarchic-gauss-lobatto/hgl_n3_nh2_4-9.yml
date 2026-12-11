@@ -1,4 +1,5 @@
 reference: 'LL24'
+original: ['LJ75']
 region: 'simplex'
 dim: 2
 degree: 4
