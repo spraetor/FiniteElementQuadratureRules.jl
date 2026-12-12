@@ -19,7 +19,8 @@ degree.
 
 Every rule is checked before and after the transformation to `refOut`: the weights
 must sum up to the volume of the reference element and the rule must integrate all
-polynomials up to its degree exactly (up to a tolerance). Rules that fail a check are
+polynomials up to its degree exactly (up to a tolerance, relative to the size of the
+quadrature sum, see [`quadratureAccuracy`](@ref)). Rules that fail a check are
 not exported; a summary of all failures is printed at the end.
 
 Each candidate passed to `filter`'s caller and to `chooser` is a `NamedTuple` with the
@@ -90,7 +91,7 @@ function generate(
       push!(failures, (path, Symbol(stage, :_weights)))
       return false
     end
-    if !testQuadratureRule(qr; tol)
+    if !testQuadratureRule(qr; tol, scaled=true)
       println("  -> error($(stage): polynomials)")
       push!(failures, (path, Symbol(stage, :_polynomials)))
       return false

@@ -100,23 +100,26 @@ generate("ext/dune.templ.hh", "rules/compact/CCGV22/", "dune/"; refOut=duneRefer
 This creates one output file per domain in `dune/` (e.g. `triangle.hh`, `tetrahedron.hh`).
 
 Every rule is verified before and after the transformation to the target reference
-element (sum of weights and exactness for all polynomials up to the rule's degree).
+element (sum of weights and exactness for all polynomials up to the rule's degree,
+measured relative to the size of the quadrature sum, `quadratureAccuracy(qr; scaled=true)`).
 Rules that fail are skipped and listed in a summary; pass `strict=true` to turn failures
 into an error.
 
 ### Rule selection for dune-geometry
-The simplex headers for dune-geometry are generated from the whole database with the
-following policy:
+The simplex headers for dune-geometry are generated from the whole database by
+`generated/generate.jl` with the following policy:
 
 ```julia
 generate("ext/dune.templ.hh", "rules/compact", "generated/dune";
   refOut = duneReferenceElement,
-  filter = qr -> :positive in qr.properties && :inside in qr.properties,  # PI rules only
+  filter = isPI_rule,  # PI rules only, see generated/generate.jl
   precision = 64)
 ```
 
 - Only rules with positive weights and all points strictly inside the element (quality `PI`)
-  are considered.
+  are considered. On simplices every point must be inside by a margin of `1e-12` in
+  barycentric coordinates: a rule with a point at distance `1e-17` from the boundary is a
+  boundary rule up to the rounding of the published data.
 - For each degree the rule with the fewest points is selected (see `default_chooser`).
 - Among rules with the same number of points, the oldest publication wins: the earliest
   year among the original publications (`original`), falling back to the year of `reference`.
@@ -156,3 +159,34 @@ data = load_file("rules/compact/CCGV22/triangle/4-6.yml")
 cqr = CompactQuadratureRule(BigFloat, data)
 oqr = optimize(cqr)
 ```
+
+If a rule is already accurate to a few digits, `refine` is much faster: it runs a
+Gauss–Newton iteration on the moment equations with the orbit positions and weights as
+unknowns, and roughly doubles the number of correct digits per step. It works with any
+number type, e.g. `BigFloat` or `MultiFloats.Float64x4`:
+
+```julia
+setprecision(BigFloat, 256)
+rqr = refine(CompactQuadratureRule(BigFloat, data))   # a CompactQuadratureRuleWithWeights
+quadratureAccuracy(expand(rqr))                       # ~1e-75
+```
+
+The script `rules/refine.jl` refines rule files in place, stores them with 64 digits and
+records this in the `note` field. With the environment in `rules/` it iterates in
+`Float64x4` and finishes with a few steps in 512-bit `BigFloat` (set `REFINE_BITS` to
+change it). The Jacobian is formed by finite differences, which limits the attainable
+residual to about `eps^(2/3)` of the working type, hence the extra bits. A refinement is
+only written if it converges, keeps the quality of the rule (or improves it, e.g. a
+point that was outside by rounding moves inside) and moves no position by more than
+`1e-12`:
+
+```sh
+julia --project=rules -e 'using Pkg; Pkg.instantiate()'
+julia --project=rules rules/refine.jl rules/compact/WV15/triangle/9-19.yml
+```
+
+All checks (`quadratureAccuracy`, `testQuadratureRule`, `getWeights`, `optimize`, `refine`)
+use the complete orthogonal basis of all polynomials up to the rule's degree, so they are
+valid for rules without full symmetry as well. The basis is not normalized and grows
+like `binomial(2p, p)` with the degree `p`; in `Float64` use `scaled=true` to judge
+high-degree rules.

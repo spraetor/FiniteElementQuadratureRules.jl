@@ -49,7 +49,7 @@ end
 function JacobiPolySet(::Type{T}, domain::Triangle, degree::Integer) where T
   basis = Function[]
   for i in 0:degree
-    for j in i:degree-i
+    for j in 0:degree-i
       push!(basis, (x) -> let a = 2(1+x[1])/max(1-x[2], eps(T))-1,
                               b = x[2]
         sqrt(T(2))*_jacobi(i, a)*_jacobi(j,2i+1,0, b)*(1-b)^i
@@ -66,8 +66,8 @@ end
 # Specialization for Quadrilateral domain
 function JacobiPolySet(::Type{T}, domain::Quadrilateral, degree::Integer) where T
   basis = Function[]
-  for i in 0:2:degree
-    for j in i:2:degree-i
+  for i in 0:degree
+    for j in 0:degree-i
       push!(basis, (x) -> _jacobi(i, x[1])*_jacobi(j, x[2]))
     end
   end
@@ -82,8 +82,8 @@ end
 function JacobiPolySet(::Type{T}, domain::Tetrahedron, degree::Integer) where T
   basis = Function[]
   for i in 0:degree
-    for j in i:degree-i
-      for k in j:degree-i-j
+    for j in 0:degree-i
+      for k in 0:degree-i-j
         push!(basis, (x) -> let a = -2(1+x[1])/(x[2]+x[3])-1,
                                 b = 2(1+x[2])/max(1-x[3], eps(T))-1,
                                 c = x[3]
@@ -94,7 +94,7 @@ function JacobiPolySet(::Type{T}, domain::Tetrahedron, degree::Integer) where T
   end
 
   integrals = zeros(T,length(basis))
-  integrals[1] = 4*sqrt((8))/T(3)
+  integrals[1] = 4*sqrt(T(8))/3
   return JacobiPolySet(domain, basis, integrals)
 end
 
@@ -103,8 +103,8 @@ end
 function JacobiPolySet(::Type{T}, domain::Prism, degree::Integer) where T
   basis = Function[]
   for i in 0:degree
-    for j in i:degree-i
-      for k in 0:2:degree-i-j
+    for j in 0:degree-i
+      for k in 0:degree-i-j
         push!(basis, (x) -> let a = 2(1+x[1])/max(1-x[2], eps(T))-1,
                                 b = x[2],
                                 c = x[3]
@@ -123,8 +123,8 @@ end
 # Specialization for Pyramid domain
 function JacobiPolySet(::Type{T}, domain::Pyramid, degree::Integer) where T
   basis = Function[]
-  for i in 0:2:degree
-    for j in i:2:degree-i
+  for i in 0:degree
+    for j in 0:degree-i
       for k in 0:degree-i-j
         push!(basis, (x) -> let a = 2x[1]/max(1-x[3], eps(T)),
                                 b = 2x[2]/max(1-x[3], eps(T)),
@@ -144,9 +144,9 @@ end
 # Specialization for Hexahedron domain
 function JacobiPolySet(::Type{T}, domain::Hexahedron, degree::Integer) where T
   basis = Function[]
-  for i in 0:2:degree
-    for j in i:2:degree-i
-      for k in j:2:degree-i-j
+  for i in 0:degree
+    for j in 0:degree-i
+      for k in 0:degree-i-j
         push!(basis, (x) -> _jacobi(i, x[1])*_jacobi(j, x[2])*_jacobi(k, x[3]))
       end
     end

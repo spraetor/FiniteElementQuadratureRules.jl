@@ -362,3 +362,32 @@ let domain = Hexahedron()
   qr = expand(cqr)
   test_quadrature_rule(qr)
 end
+
+@testset "refine" begin
+  setprecision(BigFloat, 256) do
+    # symmetric 7-point degree-5 rule, positions given to 10 digits only
+    cqr = CompactQuadratureRule(tri, 5, [1,2,0], BigFloat[big"1.012865073e-01", big"4.701420641e-01"])
+    @test quadratureAccuracy(expand(cqr)) > big"1e-12"
+    r = refine(cqr)
+    @test r isa CompactQuadratureRuleWithWeights
+    @test quadratureAccuracy(expand(r)) < big"1e-70"
+    @test maximum(abs.(r.positions .- cqr.positions)) < big"1e-9"
+
+    # tetrahedron: checks the integral constants of the tetrahedron basis
+    cqr = CompactQuadratureRule(Tetrahedron(), 5, [0,2,1,0],
+      BigFloat[big"3.108859193e-01", big"9.273525031e-02", big"4.550370413e-02"])
+    r = refine(cqr)
+    @test quadratureAccuracy(expand(r)) < big"1e-70"
+    @test abs(sum(expand(r).weights) - big(4)/3) < big"1e-70"
+
+    # general points (identity orbits) store all barycentric coordinates; the redundant
+    # coordinate must not make the Gauss–Newton system singular
+    data = YAML.load_file(joinpath(@__DIR__, "..", "rules", "compact", "LL24", "triangle", "gauss", "gauss_3-4.yml"))
+    rounded(v) = BigFloat[round(parse(BigFloat, x); digits=10) for x in v]
+    cqr = CompactQuadratureRuleWithWeights(tri, 3, data["orbits"], rounded(data["positions"]), rounded(data["weights"]))
+    @test quadratureAccuracy(expand(cqr)) > big"1e-12"
+    r = refine(cqr)
+    @test quadratureAccuracy(expand(r)) < big"1e-60"
+    @test maximum(maximum(abs, p - q) for (p, q) in zip(expand(r).points, expand(cqr).points)) < big"1e-8"
+  end
+end

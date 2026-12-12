@@ -50,35 +50,5 @@ function default_chooser(qr1_entry, qr2_entry)
   return false
 end
 
-
-function _read_rule_file(path::AbstractString)
-  data = YAML.load_file(path)
-  qr = if haskey(data, "coordinates")
-    QuadratureRule(BigFloat, data)
-  elseif haskey(data, "weights")
-    expand(CompactQuadratureRuleWithWeights(BigFloat, data))
-  else
-    expand(CompactQuadratureRule(BigFloat, data))
-  end
-  return data, qr
-end
-
-
-_markdown_escape(s::AbstractString) = replace(s, "|" => "\\|", "\n" => " ")
-_markdown_escape(x) = _markdown_escape(string(x))
-
-function _format_accuracy(x)
-  value = x isa AbstractString ? parse(BigFloat, x) : BigFloat(x)
-  return @sprintf("%.2e", Float64(value))
-end
-
-
-function _format_rule_reference(reference::AbstractString)
-  return "[@$(_markdown_escape(reference))]"
-end
-
-
-function _format_orbits(data::Dict)
-  haskey(data, "orbits") || return "-"
-  "[" * join(string.(data["orbits"]), ", ") * "]"
-end
+# Helpers for the rule overview (`_read_rule_file`, `_format_*`, ...) are defined in
+# docs/generate_rule_overview.jl, which is included by generate_rule_overview.jl.
