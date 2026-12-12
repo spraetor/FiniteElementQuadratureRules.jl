@@ -63,3 +63,40 @@ getQuality(ref::ReferenceElement, points::AbstractVector, weights::AbstractVecto
   getQuality(getProperties(ref, points, weights))
 
 getQuality(qr::QuadratureRule) = getQuality(qr.properties)
+
+
+# all permutations of 1:n (n ≤ 4 in practice)
+function _permutations(n::Integer)
+  n == 1 && return [[1]]
+  [insert!(copy(p), k, n) for p in _permutations(n - 1) for k in 1:n]
+end
+
+"""
+    isFullySymmetric(qr::QuadratureRule; tol=1e-10)
+
+Return `true` if the rule is invariant under the full symmetry group of its reference
+element: on simplices under all permutations of the vertices (so the rule does not
+depend on the numbering of the vertices), on cubes under all permutations and
+reflections of the coordinate axes. Points and weights are compared with the absolute
+tolerance `tol` (weights relative to the volume). Returns `nothing` for prisms and
+pyramids.
+"""
+function isFullySymmetric(qr::QuadratureRule{Ω}; tol::Real=1e-10) where {Ω}
+  Ω <: Union{AbstractSimplex,AbstractCube} || return nothing
+  if Ω <: AbstractSimplex
+    vs = [Float64.(collect(barycentricCoordinates(qr.ref, p))) for p in qr.points]
+    actions = [v -> v[π] for π in _permutations(dimension(Ω) + 1)]
+  else
+    cqr = canonical(qr)
+    vs = [Float64.(collect(p)) for p in cqr.points]
+    d = dimension(Ω)
+    actions = [v -> s .* v[π] for π in _permutations(d)
+               for s in Iterators.product(ntuple(_ -> (-1, 1), d)...) .|> collect]
+  end
+  ws = Float64.(qr.weights) ./ Float64(volume(qr.ref))
+  for g in actions, (v, w) in zip(vs, ws)
+    gv = g(v)
+    any(maximum(abs, gv - u) <= tol && abs(w - wu) <= tol for (u, wu) in zip(vs, ws)) || return false
+  end
+  return true
+end

@@ -391,3 +391,16 @@ end
     @test maximum(maximum(abs, p - q) for (p, q) in zip(expand(r).points, expand(cqr).points)) < big"1e-8"
   end
 end
+
+@testset "isFullySymmetric" begin
+  # S21 orbit: invariant under all permutations of the vertices
+  sym = expand(CompactQuadratureRule(tri, 2, [0,1,0], [1/6]))
+  @test isFullySymmetric(sym)
+  # A3 orbit (rotations only) is not invariant under reflections
+  rot = expand(CompactQuadratureRuleWithWeights(tri, 1, [0,0,0,1,0,0,0,0], [0.2, 0.3], [1/3]))
+  @test !isFullySymmetric(rot)
+  # tetrahedron and cubes
+  @test isFullySymmetric(expand(CompactQuadratureRule(Tetrahedron(), 2, [0,1,0,0,0], [0.1381966011250105])))
+  @test isFullySymmetric(expand(CompactQuadratureRule(Quadrilateral(), 3, [0,0,1,0], [1/sqrt(3)])))
+  @test isnothing(isFullySymmetric(expand(CompactQuadratureRule(Prism(), 1, [1,0,0,0,0,0], Float64[]))))
+end

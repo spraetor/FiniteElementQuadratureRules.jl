@@ -22,7 +22,9 @@ end
 
 Comparison function to rank quadrature rules of the same domain. A rule is preferred if
 it has (in this order) a lower degree, fewer points, all points inside, all weights
-positive, an older original publication (the earliest year among `original`, falling
+positive, full symmetry (field `symmetric` of the candidate, see `isFullySymmetric`;
+a fully symmetric rule does not depend on the numbering of the element's vertices),
+an older original publication (the earliest year among `original`, falling
 back to the year of `reference`), and finally a lexicographically smaller file path.
 """
 function default_chooser(qr1_entry, qr2_entry)
@@ -36,6 +38,10 @@ function default_chooser(qr1_entry, qr2_entry)
   elseif (:positive in qr1.properties) != (:positive in qr2.properties)
     return :positive in qr1.properties
   end
+
+  sym1 = hasproperty(qr1_entry, :symmetric) && qr1_entry.symmetric === true
+  sym2 = hasproperty(qr2_entry, :symmetric) && qr2_entry.symmetric === true
+  sym1 != sym2 && return sym1
 
   year1, year2 = _attribution_year(qr1_entry), _attribution_year(qr2_entry)
   if year1 != year2

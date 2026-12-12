@@ -53,7 +53,7 @@ namespace Dune {
     {
       case 0:
       case 1:
-        // dim = 2, order = 1, npoints = 1, properties = ["positive", "inside"]
+        // dim = 2, order = 1, npoints = 1, properties = ["positive", "inside", "symmetric"]
         // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.
         this->delivered_order = 1;
         this->resize(1);
@@ -66,7 +66,7 @@ namespace Dune {
         break;
       case 2:
       case 3:
-        // dim = 2, order = 3, npoints = 4, properties = ["positive", "inside"]
+        // dim = 2, order = 3, npoints = 4, properties = ["positive", "inside", "symmetric"]
         // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.
         this->delivered_order = 3;
         this->resize(4);
@@ -97,7 +97,7 @@ namespace Dune {
         break;
       case 4:
       case 5:
-        // dim = 2, order = 5, npoints = 8, properties = ["positive", "inside"]
+        // dim = 2, order = 5, npoints = 8, properties = ["positive", "inside", "symmetric"]
         // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.
         this->delivered_order = 5;
         this->resize(8);
@@ -152,7 +152,7 @@ namespace Dune {
         break;
       case 6:
       case 7:
-        // dim = 2, order = 7, npoints = 12, properties = ["positive", "inside"]
+        // dim = 2, order = 7, npoints = 12, properties = ["positive", "inside", "symmetric"]
         // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.
         this->delivered_order = 7;
         this->resize(12);
@@ -231,7 +231,7 @@ namespace Dune {
         break;
       case 8:
       case 9:
-        // dim = 2, order = 9, npoints = 20, properties = ["positive", "inside"]
+        // dim = 2, order = 9, npoints = 20, properties = ["positive", "inside", "symmetric"]
         // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.
         this->delivered_order = 9;
         this->resize(20);
@@ -358,7 +358,7 @@ namespace Dune {
         break;
       case 10:
       case 11:
-        // dim = 2, order = 11, npoints = 28, properties = ["positive", "inside"]
+        // dim = 2, order = 11, npoints = 28, properties = ["positive", "inside", "symmetric"]
         // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.
         this->delivered_order = 11;
         this->resize(28);
@@ -533,7 +533,7 @@ namespace Dune {
         break;
       case 12:
       case 13:
-        // dim = 2, order = 13, npoints = 37, properties = ["positive", "inside"]
+        // dim = 2, order = 13, npoints = 37, properties = ["positive", "inside", "symmetric"]
         // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.
         this->delivered_order = 13;
         this->resize(37);
@@ -762,7 +762,7 @@ namespace Dune {
         break;
       case 14:
       case 15:
-        // dim = 2, order = 15, npoints = 48, properties = ["positive", "inside"]
+        // dim = 2, order = 15, npoints = 48, properties = ["positive", "inside", "symmetric"]
         // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.
         this->delivered_order = 15;
         this->resize(48);
@@ -1057,7 +1057,7 @@ namespace Dune {
         break;
       case 16:
       case 17:
-        // dim = 2, order = 17, npoints = 60, properties = ["positive", "inside"]
+        // dim = 2, order = 17, npoints = 60, properties = ["positive", "inside", "symmetric"]
         // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.
         this->delivered_order = 17;
         this->resize(60);
@@ -1424,7 +1424,7 @@ namespace Dune {
         break;
       case 18:
       case 19:
-        // dim = 2, order = 19, npoints = 72, properties = ["positive", "inside"]
+        // dim = 2, order = 19, npoints = 72, properties = ["positive", "inside", "symmetric"]
         // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.
         this->delivered_order = 19;
         this->resize(72);
@@ -1863,7 +1863,7 @@ namespace Dune {
         break;
       case 20:
       case 21:
-        // dim = 2, order = 21, npoints = 85, properties = ["positive", "inside"]
+        // dim = 2, order = 21, npoints = 85, properties = ["positive", "inside", "symmetric"]
         // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.
         this->delivered_order = 21;
         this->resize(85);

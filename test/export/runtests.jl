@@ -88,5 +88,19 @@ const ROOT = joinpath(@__DIR__, "..", "..")
     @test default_chooser(a, c)
     @test default_chooser(c, b)
     @test sort([b, c, a]; lt = default_chooser) == [a, c, b]
+
+    # full symmetry wins over an older publication
+    s = (qr = qr, reference = e("WV15", 2015), original = BibInternal.Entry[], note = nothing, symmetric = true, path = "d")
+    n = (qr = qr, reference = e("Rad48", 1948), original = BibInternal.Entry[], note = nothing, symmetric = false, path = "a")
+    @test default_chooser(s, n)
+    @test !default_chooser(n, s)
+  end
+
+  @testset "isFullySymmetric" begin
+    sym = expand(CompactQuadratureRuleWithWeights(BigFloat, YAML.load_file(joinpath(ROOT, "rules", "compact", "WV15", "triangle", "5-7.yml"))))
+    asym = expand(CompactQuadratureRuleWithWeights(BigFloat, YAML.load_file(joinpath(ROOT, "rules", "compact", "LL24", "triangle", "gauss", "gauss_3-4.yml"))))
+    @test isFullySymmetric(sym)
+    @test isFullySymmetric(transform(sym, duneReferenceElement(Triangle())))
+    @test !isFullySymmetric(asym)
   end
 end

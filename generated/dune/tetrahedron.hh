@@ -53,7 +53,7 @@ namespace Dune {
     {
       case 0:
       case 1:
-        // dim = 3, order = 1, npoints = 1, properties = ["positive", "inside"]
+        // dim = 3, order = 1, npoints = 1, properties = ["positive", "inside", "symmetric"]
         // Rule from: A. H. Stroud. Approximate Calculation of Multiple Integrals. Prentice-Hall Series in Automatic Computation. Prentice-Hall, Englewood Cliffs, N.J., 1971.
         // Coefficients from: J. Jaśkowiec and N. Sukumar. High-order symmetric cubature rules for tetrahedra and pyramids. International Journal for Numerical Methods in Engineering, 122(1):148-171, 2021.  [refined in 256-bit BigFloat, stored with 64 digits]
         this->delivered_order = 1;
@@ -67,7 +67,7 @@ namespace Dune {
           };
         break;
       case 2:
-        // dim = 3, order = 2, npoints = 4, properties = ["positive", "inside"]
+        // dim = 3, order = 2, npoints = 4, properties = ["positive", "inside", "symmetric"]
         // Rule from: A. H. Stroud. Approximate Calculation of Multiple Integrals. Prentice-Hall Series in Automatic Computation. Prentice-Hall, Englewood Cliffs, N.J., 1971.
         // Coefficients from: J. Jaśkowiec and N. Sukumar. High-order symmetric cubature rules for tetrahedra and pyramids. International Journal for Numerical Methods in Engineering, 122(1):148-171, 2021.  [refined in 256-bit BigFloat, stored with 64 digits]
         this->delivered_order = 2;
@@ -102,7 +102,7 @@ namespace Dune {
           };
         break;
       case 3:
-        // dim = 3, order = 3, npoints = 8, properties = ["positive", "inside"]
+        // dim = 3, order = 3, npoints = 8, properties = ["positive", "inside", "symmetric"]
         // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.  [refined in 512-bit BigFloat, stored with 64 digits]
         this->delivered_order = 3;
         this->resize(8);
@@ -165,7 +165,7 @@ namespace Dune {
         break;
       case 4:
       case 5:
-        // dim = 3, order = 5, npoints = 14, properties = ["positive", "inside"]
+        // dim = 3, order = 5, npoints = 14, properties = ["positive", "inside", "symmetric"]
         // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.  [refined in 256-bit BigFloat, stored with 64 digits]
         this->delivered_order = 5;
         this->resize(14);
@@ -269,7 +269,7 @@ namespace Dune {
           };
         break;
       case 6:
-        // dim = 3, order = 6, npoints = 24, properties = ["positive", "inside"]
+        // dim = 3, order = 6, npoints = 24, properties = ["positive", "inside", "symmetric"]
         // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.  [refined in 256-bit BigFloat, stored with 64 digits]
         this->delivered_order = 6;
         this->resize(24);
@@ -443,7 +443,7 @@ namespace Dune {
           };
         break;
       case 7:
-        // dim = 3, order = 7, npoints = 35, properties = ["positive", "inside"]
+        // dim = 3, order = 7, npoints = 35, properties = ["positive", "inside", "symmetric"]
         // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.  [refined in 256-bit BigFloat, stored with 64 digits]
         this->delivered_order = 7;
         this->resize(35);
@@ -694,7 +694,7 @@ namespace Dune {
           };
         break;
       case 8:
-        // dim = 3, order = 8, npoints = 46, properties = ["positive", "inside"]
+        // dim = 3, order = 8, npoints = 46, properties = ["positive", "inside", "symmetric"]
         // Source: L. Zhang, T. Cui, and H. Liu. A set of symmetric quadrature rules on triangles and tetrahedra. Journal of Computational Mathematics, 27(1):89-96, 2009.  [refined in 512-bit BigFloat, stored with 64 digits]
         this->delivered_order = 8;
         this->resize(46);
@@ -1022,7 +1022,7 @@ namespace Dune {
           };
         break;
       case 9:
-        // dim = 3, order = 9, npoints = 59, properties = ["positive", "inside"]
+        // dim = 3, order = 9, npoints = 59, properties = ["positive", "inside", "symmetric"]
         // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.  [refined in 512-bit BigFloat, stored with 64 digits]
         this->delivered_order = 9;
         this->resize(59);
@@ -1441,7 +1441,7 @@ namespace Dune {
           };
         break;
       case 10:
-        // dim = 3, order = 10, npoints = 79, properties = ["positive", "inside"]
+        // dim = 3, order = 10, npoints = 79, properties = ["positive", "inside", "symmetric"]
         // Source: G. Chuluunbaatar, O. Chuluunbaatar, A. A. Gusev, and S. I. Vinitsky. Pi-type fully symmetric quadrature rules on the 3-,$\ldots$, 6-simplexes. Computer & Mathematics with Applications, 124:89-97, 2022.  [refined in 512-bit BigFloat, stored with 64 digits]
         this->delivered_order = 10;
         this->resize(79);
@@ -2000,7 +2000,7 @@ namespace Dune {
           };
         break;
       case 11:
-        // dim = 3, order = 11, npoints = 98, properties = ["positive", "inside"]
+        // dim = 3, order = 11, npoints = 98, properties = ["positive", "inside", "symmetric"]
         // Source: G. Chuluunbaatar, O. Chuluunbaatar, A. A. Gusev, and S. I. Vinitsky. Pi-type fully symmetric quadrature rules on the 3-,$\ldots$, 6-simplexes. Computer & Mathematics with Applications, 124:89-97, 2022.  [refined in 512-bit BigFloat, stored with 64 digits]
         this->delivered_order = 11;
         this->resize(98);
@@ -2692,7 +2692,7 @@ namespace Dune {
           };
         break;
       case 12:
-        // dim = 3, order = 12, npoints = 123, properties = ["positive", "inside"]
+        // dim = 3, order = 12, npoints = 123, properties = ["positive", "inside", "symmetric"]
         // Source: G. Chuluunbaatar, O. Chuluunbaatar, A. A. Gusev, and S. I. Vinitsky. Pi-type fully symmetric quadrature rules on the 3-,$\ldots$, 6-simplexes. Computer & Mathematics with Applications, 124:89-97, 2022.  [refined in 512-bit BigFloat, stored with 64 digits]
         this->delivered_order = 12;
         this->resize(123);
@@ -3559,7 +3559,7 @@ namespace Dune {
           };
         break;
       case 13:
-        // dim = 3, order = 13, npoints = 145, properties = ["positive", "inside"]
+        // dim = 3, order = 13, npoints = 145, properties = ["positive", "inside", "symmetric"]
         // Source: G. Chuluunbaatar, O. Chuluunbaatar, A. A. Gusev, and S. I. Vinitsky. Pi-type fully symmetric quadrature rules on the 3-,$\ldots$, 6-simplexes. Computer & Mathematics with Applications, 124:89-97, 2022.  [refined in 256-bit BigFloat, stored with 64 digits]
         this->delivered_order = 13;
         this->resize(145);
@@ -4580,7 +4580,7 @@ namespace Dune {
           };
         break;
       case 14:
-        // dim = 3, order = 14, npoints = 175, properties = ["positive", "inside"]
+        // dim = 3, order = 14, npoints = 175, properties = ["positive", "inside", "symmetric"]
         // Source: G. Chuluunbaatar, O. Chuluunbaatar, A. A. Gusev, and S. I. Vinitsky. Pi-type fully symmetric quadrature rules on the 3-,$\ldots$, 6-simplexes. Computer & Mathematics with Applications, 124:89-97, 2022.  [refined in 512-bit BigFloat, stored with 64 digits]
         this->delivered_order = 14;
         this->resize(175);
@@ -5811,7 +5811,7 @@ namespace Dune {
           };
         break;
       case 15:
-        // dim = 3, order = 15, npoints = 209, properties = ["positive", "inside"]
+        // dim = 3, order = 15, npoints = 209, properties = ["positive", "inside", "symmetric"]
         // Source: G. Chuluunbaatar, O. Chuluunbaatar, A. A. Gusev, and S. I. Vinitsky. Pi-type fully symmetric quadrature rules on the 3-,$\ldots$, 6-simplexes. Computer & Mathematics with Applications, 124:89-97, 2022.  [refined in 256-bit BigFloat, stored with 64 digits]
         this->delivered_order = 15;
         this->resize(209);
@@ -7280,7 +7280,7 @@ namespace Dune {
           };
         break;
       case 16:
-        // dim = 3, order = 16, npoints = 248, properties = ["positive", "inside"]
+        // dim = 3, order = 16, npoints = 248, properties = ["positive", "inside", "symmetric"]
         // Source: G. Chuluunbaatar, O. Chuluunbaatar, A. A. Gusev, and S. I. Vinitsky. Pi-type fully symmetric quadrature rules on the 3-,$\ldots$, 6-simplexes. Computer & Mathematics with Applications, 124:89-97, 2022.  [refined in 512-bit BigFloat, stored with 64 digits]
         this->delivered_order = 16;
         this->resize(248);
@@ -9022,7 +9022,7 @@ namespace Dune {
           };
         break;
       case 17:
-        // dim = 3, order = 17, npoints = 284, properties = ["positive", "inside"]
+        // dim = 3, order = 17, npoints = 284, properties = ["positive", "inside", "symmetric"]
         // Source: G. Chuluunbaatar, O. Chuluunbaatar, A. A. Gusev, and S. I. Vinitsky. Pi-type fully symmetric quadrature rules on the 3-,$\ldots$, 6-simplexes. Computer & Mathematics with Applications, 124:89-97, 2022.  [refined in 512-bit BigFloat, stored with 64 digits]
         this->delivered_order = 17;
         this->resize(284);
@@ -11016,7 +11016,7 @@ namespace Dune {
           };
         break;
       case 18:
-        // dim = 3, order = 18, npoints = 343, properties = ["positive", "inside"]
+        // dim = 3, order = 18, npoints = 343, properties = ["positive", "inside", "symmetric"]
         // Source: G. Chuluunbaatar, O. Chuluunbaatar, A. A. Gusev, and S. I. Vinitsky. Pi-type fully symmetric quadrature rules on the 3-,$\ldots$, 6-simplexes. Computer & Mathematics with Applications, 124:89-97, 2022.  [refined in 512-bit BigFloat, stored with 64 digits]
         this->delivered_order = 18;
         this->resize(343);
@@ -13423,7 +13423,7 @@ namespace Dune {
           };
         break;
       case 19:
-        // dim = 3, order = 19, npoints = 383, properties = ["positive", "inside"]
+        // dim = 3, order = 19, npoints = 383, properties = ["positive", "inside", "symmetric"]
         // Source: G. Chuluunbaatar, O. Chuluunbaatar, A. A. Gusev, and S. I. Vinitsky. Pi-type fully symmetric quadrature rules on the 3-,$\ldots$, 6-simplexes. Computer & Mathematics with Applications, 124:89-97, 2022.  [refined in 512-bit BigFloat, stored with 64 digits]
         this->delivered_order = 19;
         this->resize(383);
@@ -16110,7 +16110,7 @@ namespace Dune {
           };
         break;
       case 20:
-        // dim = 3, order = 20, npoints = 441, properties = ["positive", "inside"]
+        // dim = 3, order = 20, npoints = 441, properties = ["positive", "inside", "symmetric"]
         // Source: G. Chuluunbaatar, O. Chuluunbaatar, A. A. Gusev, and S. I. Vinitsky. Pi-type fully symmetric quadrature rules on the 3-,$\ldots$, 6-simplexes. Computer & Mathematics with Applications, 124:89-97, 2022.  [refined in 512-bit BigFloat, stored with 64 digits]
         this->delivered_order = 20;
         this->resize(441);

@@ -13,15 +13,15 @@ Quality markers:
 | ---: | ---: | ---: | :---: | :--- | :--- | :--- |
 | 1 | 1 | `0.00e+00` | PI | `[1, 0, 0, 0, 0, 0, 0, 0]` | [Str71](@cite) | [Pap15](@cite) |
 | 1 | 1 | `0.00e+00` | PI | `[1, 0, 0, 0, 0, 0, 0, 0]` | [Str71](@cite) | [WV15](@cite) |
-| 1 | 1 | `2.83e-65` | PI | `[0, 0, 0, 0, 0, 0, 0, 1]` | [Str71](@cite) | [LL24](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
+| 1 | 1 | `2.81e-154` | PI | `[1, 0, 0, 0, 0, 0, 0, 0]` | [Str71](@cite) | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 1 | 3 | `1.57e-16` | PB | `[0, 1, 0, 0, 0, 0, 0, 0]` |  | [LL24](@cite) |
+| 2 | 3 | `1.01e-64` | PI | `[0, 1, 0, 0, 0, 0, 0, 0]` | [Str71](@cite) | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 2 | 3 | `2.83e-33` | PB | `[0, 1, 0, 0, 0, 0, 0, 0]` |  | [Pap15](@cite) |
 | 2 | 3 | `2.83e-33` | PB | `[0, 1, 0, 0]` |  | [LJ75](@cite) |
-| 2 | 3 | `3.50e-65` | PI | `[0, 0, 0, 0, 0, 0, 0, 3]` | [Str71](@cite) | [LL24](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
 | 2 | 3 | `6.29e-33` | PI | `[0, 1, 0, 0, 0, 0, 0, 0]` | [Str71](@cite) | [TWB05](@cite) |
 | 2 | 3 | `6.29e-33` | PI | `[0, 1, 0, 0, 0, 0, 0, 0]` | [Str71](@cite) | [WV15](@cite) |
-| 2 | 4 | `4.64e-17` | PO | `[0, 0, 0, 0, 0, 0, 1, 2]` |  | [LL24](@cite) |
 | 2 | 4 | `4.71e-34` | PB | `[1, 1, 0, 0]` |  | [LJ75](@cite) |
+| 2 | 4 | `8.07e-66` | PI | `[1, 1, 0, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 2 | 6 | `1.57e-16` | PB | `[0, 0, 0, 0, 0, 0, 2, 2]` |  | [LL24](@cite) |
 | 2 | 9 | `9.10e-16` | NO | `[0, 0, 0, 0, 0, 0, 4, 1]` |  | [LL24](@cite) |
 | 2 | 12 | `1.01e-16` | NO | `[0, 0, 0, 0, 0, 0, 5, 2]` |  | [LL24](@cite) |
@@ -45,7 +45,7 @@ Quality markers:
 | 2 | 66 | `5.89e-17` | NO | `[0, 0, 0, 0, 0, 0, 32, 2]` |  | [LL24](@cite) |
 | 2 | 69 | `1.24e-16` | NO | `[0, 0, 0, 0, 0, 0, 34, 1]` |  | [LL24](@cite) |
 | 2 | 72 | `2.28e-16` | NO | `[0, 0, 0, 0, 0, 0, 35, 2]` |  | [LL24](@cite) |
-| 2 | 75 | `2.07e-16` | NO | `[0, 0, 12, 1, 0, 0, 0, 0]` |  | [LL24](@cite) |
+| 2 | 75 | `1.35e-65` | NO | `[0, 1, 12, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 2 | 78 | `4.78e-17` | NO | `[0, 0, 0, 0, 0, 0, 38, 2]` |  | [LL24](@cite) |
 | 2 | 81 | `1.67e-16` | NO | `[0, 0, 0, 0, 0, 0, 40, 1]` |  | [LL24](@cite) |
 | 2 | 84 | `3.38e-16` | NO | `[0, 0, 0, 0, 0, 0, 41, 2]` |  | [LL24](@cite) |
@@ -55,15 +55,15 @@ Quality markers:
 | 3 | 4 | `6.17e-65` | PI | `[0, 0, 0, 0, 0, 0, 0, 4]` |  | [LL24](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
 | 3 | 6 | `4.83e-15` | NB | `[0, 0, 0, 0, 0, 0, 2, 2]` |  | [LL24](@cite) |
 | 3 | 6 | `5.66e-33` | PI | `[0, 0, 1, 0, 0, 0, 0, 0]` |  | [Pap15](@cite) |
+| 3 | 7 | `2.16e-64` | PI | `[1, 2, 0, 0, 0, 0, 0, 0]` | [LJ75](@cite) | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 3 | 7 | `2.83e-33` | PB | `[1, 2, 0, 0]` | [LJ75](@cite) | [Pap15](@cite) |
-| 3 | 7 | `9.66e-17` | PO | `[0, 0, 0, 0, 0, 0, 2, 3]` | [LJ75](@cite) | [LL24](@cite) |
-| 3 | 10 | `3.51e-16` | PO | `[0, 0, 0, 0, 0, 0, 4, 2]` |  | [LL24](@cite) |
-| 4 | 6 | `2.12e-16` | PI | `[0, 0, 0, 0, 0, 0, 0, 6]` | [LJ75](@cite) | [LL24](@cite) |
-| 4 | 6 | `5.66e-33` | PI | `[0, 1, 0, 1, 0, 0, 0, 0]` | [LJ75](@cite) | [TWB05](@cite) |
+| 3 | 10 | `6.79e-65` | PO | `[1, 1, 1, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 4 | 6 | `5.66e-33` | PI | `[0, 2, 0, 0, 0, 0, 0, 0]` | [LJ75](@cite) | [Pap15](@cite) |
 | 4 | 6 | `5.66e-33` | PI | `[0, 2, 0, 0, 0, 0, 0, 0]` | [LJ75](@cite) | [WV15](@cite) |
 | 4 | 6 | `5.66e-33` | PI | `[0, 2, 0, 0]` |  | [LJ75](@cite) |
 | 4 | 6 | `6.95e-65` | PI | `[0, 2, 0, 0, 0, 0, 0, 0]` | [LJ75](@cite) | [CCGV22](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
+| 4 | 6 | `6.95e-65` | PI | `[0, 2, 0, 0, 0, 0, 0, 0]` | [LJ75](@cite) | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
+| 4 | 6 | `6.95e-65` | PI | `[0, 2, 0, 0, 0, 0, 0, 0]` | [LJ75](@cite) | [TWB05](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 4 | 9 | `1.57e-16` | PO | `[0, 0, 0, 0, 0, 0, 3, 3]` | [LJ75](@cite) | [LL24](@cite) |
 | 4 | 9 | `2.26e-33` | PB | `[0, 3, 0, 0]` | [LJ75](@cite) | [Pap15](@cite) |
 | 4 | 10 | `1.31e-33` | NB | `[1, 1, 1, 0]` |  | [LJ75](@cite) |
@@ -89,13 +89,13 @@ Quality markers:
 | 4 | 67 | `2.16e-16` | NO | `[0, 0, 0, 0, 0, 0, 32, 3]` |  | [LL24](@cite) |
 | 4 | 70 | `5.49e-16` | NO | `[0, 0, 0, 0, 0, 0, 34, 2]` |  | [LL24](@cite) |
 | 4 | 73 | `3.20e-16` | NO | `[0, 0, 0, 0, 0, 0, 35, 3]` |  | [LL24](@cite) |
-| 4 | 76 | `2.21e-15` | NO | `[1, 0, 12, 1, 0, 0, 0, 0]` |  | [LL24](@cite) |
+| 4 | 76 | `4.46e-64` | NO | `[1, 1, 12, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 4 | 79 | `4.15e-16` | NO | `[0, 0, 0, 0, 0, 0, 38, 3]` |  | [LL24](@cite) |
 | 4 | 82 | `8.26e-16` | NO | `[0, 0, 0, 0, 0, 0, 40, 2]` |  | [LL24](@cite) |
 | 4 | 85 | `2.55e-16` | NO | `[0, 0, 0, 0, 0, 0, 41, 3]` |  | [LL24](@cite) |
 | 4 | 88 | `2.09e-16` | NO | `[0, 0, 0, 0, 0, 0, 43, 2]` |  | [LL24](@cite) |
-| 5 | 7 | `1.88e-16` | PI | `[0, 0, 0, 0, 0, 0, 0, 7]` | [Rad48](@cite) | [LL24](@cite) |
 | 5 | 7 | `2.42e-64` | PI | `[1, 2, 0, 0, 0, 0, 0, 0]` | [Rad48](@cite) | [CCGV22](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
+| 5 | 7 | `2.42e-64` | PI | `[1, 2, 0, 0, 0, 0, 0, 0]` | [Rad48](@cite) | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 5 | 7 | `4.86e-33` | PI | `[1, 2, 0, 0]` | [Rad48](@cite) | [Pap15](@cite) |
 | 5 | 7 | `5.66e-33` | PI | `[1, 2, 0, 0, 0, 0, 0, 0]` | [Rad48](@cite) | [Pap15](@cite) |
 | 5 | 7 | `5.66e-33` | PI | `[1, 2, 0, 0, 0, 0, 0, 0]` | [Rad48](@cite) | [WV15](@cite) |
@@ -130,24 +130,24 @@ Quality markers:
 | 5 | 87 | `2.03e-16` | NO | `[0, 0, 0, 0, 0, 0, 42, 3]` |  | [LL24](@cite) |
 | 5 | 90 | `2.31e-16` | PO | `[0, 0, 0, 0, 0, 0, 44, 2]` |  | [LL24](@cite) |
 | 6 | 11 | `1.28e-64` | PI | `[0, 0, 0, 0, 0, 0, 0, 11]` |  | [LL24](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
+| 6 | 12 | `2.21e-64` | PI | `[0, 2, 1, 0, 0, 0, 0, 0]` | [LJ75](@cite) | [CCGV22](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 6 | 12 | `2.83e-33` | PI | `[0, 2, 1, 0]` | [LJ75](@cite) | [Pap15](@cite) |
-| 6 | 12 | `3.16e-33` | PI | `[0, 2, 1, 0, 0, 0, 0, 0]` | [LJ75](@cite) | [CCGV22](@cite) |
 | 6 | 12 | `3.96e-33` | PI | `[0, 2, 1, 0, 0, 0, 0, 0]` | [LJ75](@cite) | [Pap15](@cite) |
 | 6 | 12 | `3.96e-33` | PI | `[0, 2, 1, 0, 0, 0, 0, 0]` | [LJ75](@cite) | [WV15](@cite) |
 | 6 | 16 | `6.24e-33` | NO | `[1, 3, 1, 0]` |  | [Pap15](@cite) |
 | 6 | 18 | `4.93e-16` | PO | `[0, 0, 0, 0, 0, 0, 7, 4]` |  | [LL24](@cite) |
 | 6 | 19 | `3.84e-16` | PO | `[0, 0, 0, 0, 0, 0, 8, 3]` |  | [LL24](@cite) |
-| 6 | 21 | `2.19e-16` | PO | `[0, 0, 0, 0, 0, 0, 9, 3]` |  | [LL24](@cite) |
+| 6 | 21 | `8.80e-65` | PO | `[0, 3, 2, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 7 | 12 | `3.05e-16` | PI | `[0, 0, 0, 0, 0, 0, 0, 12]` | [Gat88](@cite) | [LL24](@cite) |
 | 7 | 12 | `3.15e-64` | PI | `[0, 0, 0, 4, 0, 0, 0, 0]` |  | [Gat88](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
 | 7 | 13 | `1.98e-33` | NI | `[1, 2, 1, 0, 0, 0, 0, 0]` |  | [Pap15](@cite) |
 | 7 | 14 | `4.40e-33` | NO | `[0, 0, 0, 0, 0, 0, 5, 4]` |  | [Gun75](@cite) |
 | 7 | 15 | `5.05e-33` | PI | `[0, 3, 1, 0, 0, 0, 0, 0]` |  | [WV15](@cite) |
 | 7 | 15 | `6.16e-33` | PI | `[0, 1, 2, 0, 0, 0, 0, 0]` |  | [Pap15](@cite) |
-| 7 | 15 | `7.54e-33` | PI | `[0, 2, 1, 1, 0, 0, 0, 0]` |  | [TWB05](@cite) |
 | 7 | 15 | `7.71e-33` | PI | `[0, 1, 2, 0, 0, 0, 0, 0]` |  | [CCGV22](@cite) |
+| 7 | 15 | `7.89e-64` | PI | `[0, 3, 1, 0, 0, 0, 0, 0]` |  | [TWB05](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 7 | 22 | `2.63e-16` | PO | `[0, 0, 0, 0, 0, 0, 9, 4]` |  | [LL24](@cite) |
-| 7 | 24 | `7.15e-16` | PO | `[0, 0, 0, 0, 0, 0, 10, 4]` |  | [LL24](@cite) |
+| 7 | 24 | `4.89e-64` | PO | `[0, 4, 2, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 7 | 25 | `4.63e-16` | PO | `[0, 0, 0, 0, 0, 0, 11, 3]` |  | [LL24](@cite) |
 | 7 | 27 | `7.99e-16` | PO | `[0, 0, 0, 0, 0, 0, 12, 3]` |  | [LL24](@cite) |
 | 7 | 30 | `7.14e-16` | NO | `[0, 0, 0, 0, 0, 0, 13, 4]` |  | [LL24](@cite) |
@@ -178,7 +178,7 @@ Quality markers:
 | 8 | 16 | `7.10e-33` | PI | `[1, 3, 1, 0, 0, 0, 0, 0]` | [Dun85b](@cite) | [ZCL09](@cite) |
 | 8 | 16 | `9.73e-33` | PI | `[1, 3, 1, 0, 0, 0, 0, 0]` | [Dun85b](@cite) | [WV15](@cite) |
 | 8 | 27 | `3.92e-16` | PO | `[0, 0, 0, 0, 0, 0, 11, 5]` |  | [LL24](@cite) |
-| 8 | 28 | `1.11e-15` | PO | `[0, 0, 0, 0, 0, 0, 12, 4]` |  | [LL24](@cite) |
+| 8 | 28 | `1.56e-63` | PO | `[1, 3, 3, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 8 | 30 | `1.61e-15` | PO | `[0, 0, 0, 0, 0, 0, 13, 4]` |  | [LL24](@cite) |
 | 8 | 31 | `9.48e-16` | PO | `[0, 0, 0, 0, 0, 0, 14, 3]` |  | [LL24](@cite) |
 | 8 | 34 | `2.68e-16` | NO | `[0, 0, 0, 0, 0, 0, 15, 4]` |  | [LL24](@cite) |
@@ -207,7 +207,7 @@ Quality markers:
 | 9 | 19 | `1.32e-63` | PI | `[1, 4, 1, 0, 0, 0, 0, 0]` | [Dun85b](@cite) | [CCGV22](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
 | 9 | 19 | `6.66e-33` | PI | `[1, 4, 1, 0, 0, 0, 0, 0]` | [Dun85b](@cite) | [Pap15](@cite) |
 | 9 | 19 | `6.66e-33` | PI | `[1, 4, 1, 0, 0, 0, 0, 0]` | [Dun85b](@cite) | [WV15](@cite) |
-| 9 | 21 | `6.56e-33` | PI | `[0, 2, 2, 1, 0, 0, 0, 0]` |  | [TWB05](@cite) |
+| 9 | 21 | `2.27e-63` | PI | `[0, 3, 2, 0, 0, 0, 0, 0]` |  | [TWB05](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 9 | 33 | `4.99e-16` | PO | `[0, 0, 0, 0, 0, 0, 14, 5]` |  | [LL24](@cite) |
 | 9 | 36 | `1.24e-15` | PO | `[0, 0, 0, 0, 0, 0, 16, 4]` |  | [LL24](@cite) |
 | 9 | 36 | `5.71e-16` | PO | `[0, 0, 0, 0, 0, 0, 16, 4]` |  | [LL24](@cite) |
@@ -215,7 +215,7 @@ Quality markers:
 | 10 | 24 | `3.84e-33` | PO | `[0, 4, 2, 0, 0, 0, 0, 0]` |  | [Pap15](@cite) |
 | 10 | 24 | `6.16e-33` | PI | `[0, 0, 0, 8, 0, 0, 0, 0]` |  | [Pap16](@cite) |
 | 10 | 24 | `8.09e-16` | PO | `[0, 0, 0, 0, 0, 0, 0, 24]` |  | [LL24](@cite) |
-| 10 | 25 | `3.08e-33` | PI | `[1, 2, 3, 0, 0, 0, 0, 0]` |  | [Pap15](@cite) |
+| 10 | 25 | `3.37e-63` | PI | `[1, 2, 3, 0, 0, 0, 0, 0]` |  | [Pap15](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 10 | 25 | `4.44e-33` | PI | `[1, 2, 3, 0, 0, 0, 0, 0]` |  | [WV15](@cite) |
 | 10 | 25 | `6.08e-33` | PI | `[1, 2, 3, 0, 0, 0, 0, 0]` |  | [CCGV22](@cite) |
 | 10 | 39 | `9.16e-16` | NO | `[0, 0, 0, 0, 0, 0, 17, 5]` |  | [LL24](@cite) |
@@ -244,12 +244,12 @@ Quality markers:
 | 11 | 27 | `5.25e-63` | PI | `[0, 0, 0, 9, 0, 0, 0, 0]` |  | [Pap16](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 11 | 27 | `5.74e-16` | PI | `[0, 0, 0, 0, 0, 0, 0, 27]` |  | [LL24](@cite) |
 | 11 | 28 | `1.46e-32` | PO | `[0, 0, 0, 0, 12, 0, 0, 4]` |  | [TWB05](@cite) |
+| 11 | 28 | `1.61e-63` | PI | `[1, 5, 2, 0, 0, 0, 0, 0]` |  | [WV15](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 11 | 28 | `5.05e-33` | NI | `[1, 3, 3, 0, 0, 0, 0, 0]` |  | [Pap15](@cite) |
 | 11 | 28 | `5.81e-32` | PI | `[1, 5, 2, 0, 0, 0, 0, 0]` |  | [CCGV22](@cite) |
-| 11 | 28 | `8.21e-33` | PI | `[1, 5, 2, 0, 0, 0, 0, 0]` |  | [WV15](@cite) |
 | 11 | 30 | `8.95e-33` | PI | `[0, 2, 4, 0, 0, 0, 0, 0]` |  | [Pap15](@cite) |
 | 11 | 39 | `2.54e-15` | PO | `[0, 0, 0, 0, 0, 0, 17, 5]` |  | [LL24](@cite) |
-| 11 | 45 | `4.38e-15` | PO | `[0, 0, 0, 0, 0, 0, 20, 5]` |  | [LL24](@cite) |
+| 11 | 45 | `2.90e-63` | PO | `[0, 5, 5, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 11 | 46 | `2.11e-15` | PO | `[0, 0, 0, 0, 0, 0, 20, 6]` |  | [LL24](@cite) |
 | 11 | 48 | `2.00e-15` | PO | `[0, 0, 0, 0, 0, 0, 22, 4]` |  | [LL24](@cite) |
 | 11 | 51 | `1.33e-15` | PO | `[0, 0, 0, 0, 0, 0, 23, 5]` |  | [LL24](@cite) |
@@ -274,7 +274,7 @@ Quality markers:
 | 11 | 105 | `3.17e-14` | NO | `[0, 0, 0, 0, 0, 0, 50, 5]` |  | [LL24](@cite) |
 | 11 | 108 | `5.65e-15` | NO | `[0, 0, 0, 0, 0, 0, 52, 4]` |  | [LL24](@cite) |
 | 12 | 32 | `4.48e-63` | PI | `[0, 0, 0, 0, 0, 0, 0, 32]` |  | [LL24](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
-| 12 | 33 | `2.42e-32` | PI | `[0, 5, 3, 0, 0, 0, 0, 0]` |  | [WV15](@cite) |
+| 12 | 33 | `1.03e-62` | PI | `[0, 5, 3, 0, 0, 0, 0, 0]` |  | [WV15](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 12 | 33 | `2.62e-32` | NI | `[0, 5, 3, 0, 0, 0, 0, 0]` |  | [Pap15](@cite) |
 | 12 | 33 | `3.32e-32` | PI | `[0, 5, 3, 0, 0, 0, 0, 0]` |  | [CCGV22](@cite) |
 | 12 | 49 | `3.97e-15` | PO | `[0, 0, 0, 0, 0, 0, 22, 5]` |  | [LL24](@cite) |
@@ -283,9 +283,9 @@ Quality markers:
 | 13 | 36 | `1.40e-32` | PI | `[0, 0, 0, 12, 0, 0, 0, 0]` |  | [Pap16](@cite) |
 | 13 | 36 | `2.19e-15` | PI | `[0, 0, 0, 0, 0, 0, 0, 36]` |  | [LL24](@cite) |
 | 13 | 36 | `2.21e-62` | PI | `[0, 0, 0, 0, 0, 0, 0, 36]` |  | [TWB05](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
-| 13 | 37 | `1.17e-32` | PI | `[1, 4, 4, 0, 0, 0, 0, 0]` |  | [Pap15](@cite) |
 | 13 | 37 | `1.50e-32` | PI | `[1, 4, 4, 0, 0, 0, 0, 0]` |  | [CCGV22](@cite) |
 | 13 | 37 | `3.19e-32` | PI | `[1, 4, 4, 0, 0, 0, 0, 0]` |  | [WV15](@cite) |
+| 13 | 37 | `3.73e-62` | PI | `[1, 4, 4, 0, 0, 0, 0, 0]` |  | [Pap15](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 13 | 57 | `4.70e-15` | PO | `[0, 0, 0, 0, 0, 0, 26, 5]` |  | [LL24](@cite) |
 | 13 | 58 | `3.07e-15` | PO | `[0, 0, 0, 0, 0, 0, 26, 6]` |  | [LL24](@cite) |
 | 13 | 61 | `7.03e-15` | PO | `[0, 0, 0, 0, 0, 0, 28, 5]` |  | [LL24](@cite) |
@@ -310,13 +310,13 @@ Quality markers:
 | 14 | 40 | `4.20e-32` | PO | `[1, 0, 0, 13, 0, 0, 0, 0]` |  | [Pap16](@cite) |
 | 14 | 41 | `3.76e-62` | PI | `[0, 0, 0, 0, 0, 0, 0, 41]` |  | [LL24](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
 | 14 | 42 | `1.28e-31` | PI | `[0, 6, 4, 0, 0, 0, 0, 0]` |  | [CCGV22](@cite) |
-| 14 | 42 | `2.21e-32` | PI | `[0, 6, 4, 0, 0, 0, 0, 0]` |  | [Pap15](@cite) |
+| 14 | 42 | `1.44e-62` | PI | `[0, 6, 4, 0, 0, 0, 0, 0]` |  | [Pap15](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 14 | 42 | `2.21e-32` | PI | `[0, 6, 4, 0, 0, 0, 0, 0]` |  | [WV15](@cite) |
-| 14 | 45 | `2.42e-32` | PI | `[0, 4, 5, 1, 0, 0, 0, 0]` |  | [TWB05](@cite) |
+| 14 | 45 | `4.95e-62` | PI | `[0, 5, 5, 0, 0, 0, 0, 0]` |  | [TWB05](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 14 | 46 | `6.57e-32` | PI | `[1, 7, 4, 0, 0, 0, 0, 0]` |  | [ZCL09](@cite) |
 | 14 | 60 | `4.03e-14` | PO | `[0, 0, 0, 0, 0, 0, 27, 6]` |  | [LL24](@cite) |
 | 14 | 63 | `6.27e-15` | PO | `[0, 0, 0, 0, 0, 0, 29, 5]` |  | [LL24](@cite) |
-| 14 | 66 | `1.33e-14` | PO | `[0, 0, 0, 0, 0, 0, 30, 6]` |  | [LL24](@cite) |
+| 14 | 66 | `1.72e-62` | PO | `[0, 6, 8, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 14 | 69 | `6.50e-15` | PO | `[0, 0, 0, 0, 0, 0, 32, 5]` |  | [LL24](@cite) |
 | 14 | 75 | `1.04e-14` | PO | `[0, 0, 0, 0, 0, 0, 35, 5]` |  | [LL24](@cite) |
 | 14 | 78 | `5.05e-15` | PO | `[0, 0, 0, 0, 0, 0, 36, 6]` |  | [LL24](@cite) |
@@ -338,14 +338,14 @@ Quality markers:
 | 15 | 47 | `5.44e-15` | PI | `[0, 0, 0, 0, 0, 0, 0, 47]` |  | [LL24](@cite) |
 | 15 | 48 | `1.17e-32` | NI | `[0, 6, 5, 0, 0, 0, 0, 0]` |  | [Pap16](@cite) |
 | 15 | 49 | `5.20e-32` | PI | `[1, 4, 6, 0, 0, 0, 0, 0]` |  | [CCGV22](@cite) |
-| 15 | 49 | `6.99e-33` | PI | `[1, 6, 5, 0, 0, 0, 0, 0]` |  | [WV15](@cite) |
+| 15 | 49 | `5.93e-62` | PI | `[1, 6, 5, 0, 0, 0, 0, 0]` |  | [WV15](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 15 | 72 | `1.67e-13` | PO | `[0, 0, 0, 0, 0, 0, 33, 6]` |  | [LL24](@cite) |
 | 15 | 93 | `2.05e-29` | NO | `[0, 0, 0, 0, 0, 0, 0, 93]` |  | [LL24](@cite) |
 | 16 | 51 | `2.28e-32` | PO | `[0, 0, 0, 17, 0, 0, 0, 0]` |  | [Pap16](@cite) |
 | 16 | 52 | `1.09e-14` | PI | `[0, 0, 0, 0, 0, 0, 0, 52]` |  | [LL24](@cite) |
 | 16 | 52 | `9.23e-62` | PI | `[1, 0, 0, 17, 0, 0, 0, 0]` |  | [Pap16](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 16 | 55 | `1.93e-31` | PO | `[0, 0, 0, 0, 0, 0, 0, 55]` |  | [TWB05](@cite) |
-| 16 | 55 | `2.88e-31` | PI | `[1, 4, 7, 0, 0, 0, 0, 0]` |  | [CCGV22](@cite) |
+| 16 | 55 | `2.23e-61` | PI | `[1, 4, 7, 0, 0, 0, 0, 0]` |  | [CCGV22](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 16 | 55 | `9.14e-33` | PB | `[1, 6, 6, 0, 0, 0, 0, 0]` |  | [WV15](@cite) |
 | 16 | 69 | `2.34e-13` | NO | `[0, 0, 0, 0, 0, 0, 31, 7]` |  | [LL24](@cite) |
 | 16 | 72 | `3.44e-13` | PO | `[0, 0, 0, 0, 0, 0, 33, 6]` |  | [LL24](@cite) |
@@ -373,7 +373,7 @@ Quality markers:
 | 17 | 58 | `1.32e-14` | PI | `[0, 0, 0, 0, 0, 0, 0, 58]` |  | [LL24](@cite) |
 | 17 | 58 | `4.82e-28` | PO | `[1, 7, 6, 0, 0, 0, 0, 0]` |  | [Pap16](@cite) |
 | 17 | 60 | `1.17e-31` | PI | `[0, 6, 7, 0, 0, 0, 0, 0]` |  | [CCGV22](@cite) |
-| 17 | 60 | `1.45e-32` | PI | `[0, 6, 7, 0, 0, 0, 0, 0]` |  | [WV15](@cite) |
+| 17 | 60 | `1.51e-61` | PI | `[0, 6, 7, 0, 0, 0, 0, 0]` |  | [WV15](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 17 | 82 | `9.91e-14` | PO | `[0, 0, 0, 0, 0, 0, 38, 6]` |  | [LL24](@cite) |
 | 17 | 85 | `3.50e-14` | PO | `[0, 0, 0, 0, 0, 0, 39, 7]` |  | [LL24](@cite) |
 | 17 | 88 | `1.25e-13` | PO | `[0, 0, 0, 0, 0, 0, 41, 6]` |  | [LL24](@cite) |
@@ -381,8 +381,8 @@ Quality markers:
 | 18 | 65 | `5.13e-14` | PI | `[0, 0, 0, 0, 0, 0, 0, 65]` |  | [LL24](@cite) |
 | 18 | 66 | `2.52e-32` | PI | `[0, 0, 0, 22, 0, 0, 0, 0]` |  | [Pap16](@cite) |
 | 18 | 66 | `2.80e-61` | PI | `[0, 0, 0, 0, 0, 0, 0, 66]` |  | [TWB05](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
-| 18 | 67 | `1.49e-32` | PI | `[1, 6, 8, 0, 0, 0, 0, 0]` |  | [WV15](@cite) |
 | 18 | 67 | `3.38e-31` | PI | `[1, 6, 8, 0, 0, 0, 0, 0]` |  | [CCGV22](@cite) |
+| 18 | 67 | `3.81e-61` | PI | `[1, 6, 8, 0, 0, 0, 0, 0]` |  | [WV15](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 18 | 91 | `4.83e-14` | NO | `[0, 0, 0, 0, 0, 0, 42, 7]` |  | [LL24](@cite) |
 | 18 | 94 | `5.30e-14` | NO | `[0, 0, 0, 0, 0, 0, 44, 6]` |  | [LL24](@cite) |
 | 18 | 97 | `2.17e-14` | NO | `[0, 0, 0, 0, 0, 0, 45, 7]` |  | [LL24](@cite) |
@@ -403,12 +403,12 @@ Quality markers:
 | 18 | 142 | `8.31e-14` | NO | `[0, 0, 0, 0, 0, 0, 68, 6]` |  | [LL24](@cite) |
 | 19 | 70 | `3.49e-61` | PI | `[1, 0, 0, 23, 0, 0, 0, 0]` |  | [Pap16](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
 | 19 | 71 | `2.36e-14` | PI | `[0, 0, 0, 0, 0, 0, 0, 71]` |  | [LL24](@cite) |
-| 19 | 73 | `2.00e-32` | PI | `[1, 8, 8, 0, 0, 0, 0, 0]` |  | [WV15](@cite) |
+| 19 | 73 | `5.26e-61` | PI | `[1, 8, 8, 0, 0, 0, 0, 0]` |  | [WV15](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 19 | 73 | `7.27e-32` | PI | `[1, 6, 9, 0, 0, 0, 0, 0]` |  | [CCGV22](@cite) |
 | 19 | 96 | `4.69e-13` | PO | `[0, 0, 0, 0, 0, 0, 44, 8]` |  | [LL24](@cite) |
 | 19 | 99 | `2.50e-12` | PO | `[0, 0, 0, 0, 0, 0, 46, 7]` |  | [LL24](@cite) |
 | 19 | 102 | `2.99e-14` | PO | `[0, 0, 0, 0, 0, 0, 47, 8]` |  | [LL24](@cite) |
-| 19 | 105 | `3.33e-14` | PO | `[0, 0, 0, 0, 0, 0, 49, 7]` |  | [LL24](@cite) |
+| 19 | 105 | `7.54e-61` | PO | `[0, 7, 14, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 19 | 108 | `6.08e-14` | NO | `[0, 0, 0, 0, 0, 0, 50, 8]` |  | [LL24](@cite) |
 | 19 | 111 | `8.92e-14` | NO | `[0, 0, 0, 0, 0, 0, 52, 7]` |  | [LL24](@cite) |
 | 19 | 114 | `4.30e-14` | NO | `[0, 0, 0, 0, 0, 0, 53, 8]` |  | [LL24](@cite) |
@@ -427,18 +427,18 @@ Quality markers:
 | 20 | 78 | `1.12e-60` | PI | `[0, 0, 0, 26, 0, 0, 0, 0]` |  | [Pap16](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 20 | 78 | `4.94e-14` | PI | `[0, 0, 0, 0, 0, 0, 0, 78]` |  | [LL24](@cite) |
 | 20 | 78 | `7.63e-61` | PI | `[0, 0, 0, 0, 0, 0, 0, 78]` |  | [TWB05](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
-| 20 | 79 | `1.77e-32` | PI | `[1, 8, 9, 0, 0, 0, 0, 0]` |  | [WV15](@cite) |
 | 20 | 79 | `2.17e-31` | PI | `[1, 8, 9, 0, 0, 0, 0, 0]` |  | [CCGV22](@cite) |
+| 20 | 79 | `2.63e-61` | PI | `[1, 8, 9, 0, 0, 0, 0, 0]` |  | [WV15](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 20 | 88 | `3.82e-31` | PI | `[1, 5, 12, 0, 0, 0, 0, 0]` |  | [ZCL09](@cite) |
 | 20 | 111 | `1.40e-13` | PO | `[0, 0, 0, 0, 0, 0, 52, 7]` |  | [LL24](@cite) |
 | 20 | 117 | `1.66e-10` | NO | `[0, 0, 0, 0, 0, 0, 55, 7]` |  | [LL24](@cite) |
 | 21 | 85 | `2.98e-60` | PI | `[1, 0, 0, 28, 0, 0, 0, 0]` |  | [Pap16](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
 | 21 | 86 | `1.04e-13` | PI | `[0, 0, 0, 0, 0, 0, 0, 86]` |  | [LL24](@cite) |
-| 21 | 87 | `2.94e-32` | PI | `[0, 9, 10, 0, 0, 0, 0, 0]` |  | [Pap16](@cite) |
-| 21 | 91 | `5.07e-31` | PI | `[1, 4, 12, 2, 0, 0, 0, 0]` |  | [TWB05](@cite) |
+| 21 | 87 | `9.97e-61` | PI | `[0, 9, 10, 0, 0, 0, 0, 0]` |  | [Pap16](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
+| 21 | 91 | `1.48e-60` | PI | `[1, 6, 12, 0, 0, 0, 0, 0]` |  | [TWB05](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 21 | 114 | `1.36e-11` | PO | `[0, 0, 0, 0, 0, 0, 53, 8]` |  | [LL24](@cite) |
 | 21 | 117 | `1.35e-13` | PO | `[0, 0, 0, 0, 0, 0, 55, 7]` |  | [LL24](@cite) |
-| 21 | 120 | `1.09e-13` | PO | `[0, 0, 0, 0, 0, 0, 56, 8]` |  | [LL24](@cite) |
+| 21 | 120 | `3.31e-61` | PO | `[0, 8, 16, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 21 | 123 | `4.44e-14` | PO | `[0, 0, 0, 0, 0, 0, 58, 7]` |  | [LL24](@cite) |
 | 21 | 126 | `8.66e-14` | NO | `[0, 0, 0, 0, 0, 0, 59, 8]` |  | [LL24](@cite) |
 | 21 | 129 | `1.30e-13` | NO | `[0, 0, 0, 0, 0, 0, 61, 7]` |  | [LL24](@cite) |
@@ -456,16 +456,16 @@ Quality markers:
 | 21 | 165 | `2.93e-14` | NO | `[0, 0, 0, 0, 0, 0, 79, 7]` |  | [LL24](@cite) |
 | 22 | 93 | `5.63e-60` | PI | `[0, 0, 0, 31, 0, 0, 0, 0]` |  | [Pap16](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 22 | 94 | `6.93e-14` | PI | `[0, 0, 0, 0, 0, 0, 0, 94]` |  | [LL24](@cite) |
-| 22 | 96 | `6.86e-32` | PI | `[0, 10, 11, 0, 0, 0, 0, 0]` |  | [Pap16](@cite) |
+| 22 | 96 | `9.71e-60` | PI | `[0, 10, 11, 0, 0, 0, 0, 0]` |  | [Pap16](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 22 | 127 | `8.04e-14` | PO | `[0, 0, 0, 0, 0, 0, 59, 9]` |  | [LL24](@cite) |
 | 22 | 130 | `2.05e-13` | PO | `[0, 0, 0, 0, 0, 0, 61, 8]` |  | [LL24](@cite) |
 | 22 | 148 | `1.74e-13` | NO | `[0, 0, 0, 0, 0, 0, 70, 8]` |  | [LL24](@cite) |
 | 23 | 100 | `1.01e-13` | PI | `[0, 0, 0, 0, 0, 0, 0, 100]` |  | [LL24](@cite) |
 | 23 | 100 | `9.55e-60` | PI | `[1, 0, 0, 33, 0, 0, 0, 0]` |  | [Pap16](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
-| 23 | 102 | `7.97e-32` | PI | `[0, 10, 12, 0, 0, 0, 0, 0]` |  | [Pap16](@cite) |
+| 23 | 102 | `9.81e-60` | PI | `[0, 10, 12, 0, 0, 0, 0, 0]` |  | [Pap16](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 23 | 105 | `3.97e-60` | PI | `[0, 0, 0, 0, 0, 0, 0, 105]` |  | [TWB05](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
 | 23 | 133 | `2.95e-11` | PO | `[0, 0, 0, 0, 0, 0, 62, 9]` |  | [LL24](@cite) |
-| 23 | 136 | `5.10e-13` | PO | `[0, 0, 0, 0, 0, 0, 64, 8]` |  | [LL24](@cite) |
+| 23 | 136 | `4.68e-60` | PO | `[1, 7, 19, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 23 | 139 | `1.02e-13` | PO | `[0, 0, 0, 0, 0, 0, 65, 9]` |  | [LL24](@cite) |
 | 23 | 142 | `4.85e-13` | NO | `[0, 0, 0, 0, 0, 0, 67, 8]` |  | [LL24](@cite) |
 | 23 | 145 | `1.06e-13` | NO | `[0, 0, 0, 0, 0, 0, 68, 9]` |  | [LL24](@cite) |
@@ -481,11 +481,11 @@ Quality markers:
 | 23 | 178 | `1.51e-13` | NO | `[0, 0, 0, 0, 0, 0, 85, 8]` |  | [LL24](@cite) |
 | 24 | 109 | `8.63e-60` | PI | `[1, 0, 0, 36, 0, 0, 0, 0]` |  | [Pap16](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
 | 24 | 110 | `9.63e-14` | PI | `[0, 0, 0, 0, 0, 0, 0, 110]` |  | [LL24](@cite) |
-| 24 | 112 | `3.65e-31` | PI | `[1, 9, 14, 0, 0, 0, 0, 0]` |  | [Pap16](@cite) |
+| 24 | 112 | `2.30e-59` | PI | `[1, 9, 14, 0, 0, 0, 0, 0]` |  | [Pap16](@cite) (refined in 512-bit BigFloat, stored with 64 digits) |
 | 24 | 144 | `2.24e-12` | PO | `[0, 0, 0, 0, 0, 0, 68, 8]` |  | [LL24](@cite) |
 | 24 | 147 | `4.56e-12` | PO | `[0, 0, 0, 0, 0, 0, 69, 9]` |  | [LL24](@cite) |
 | 24 | 150 | `1.91e-12` | PO | `[0, 0, 0, 0, 0, 0, 71, 8]` |  | [LL24](@cite) |
-| 24 | 153 | `1.71e-13` | PO | `[0, 0, 0, 0, 0, 0, 72, 9]` |  | [LL24](@cite) |
+| 24 | 153 | `7.12e-60` | PO | `[0, 9, 21, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 24 | 156 | `5.41e-13` | PO | `[0, 0, 0, 0, 0, 0, 74, 8]` |  | [LL24](@cite) |
 | 24 | 162 | `5.98e-13` | PO | `[0, 0, 0, 0, 0, 0, 77, 8]` |  | [LL24](@cite) |
 | 24 | 168 | `3.85e-13` | PO | `[0, 0, 0, 0, 0, 0, 80, 8]` |  | [LL24](@cite) |
@@ -530,7 +530,7 @@ Quality markers:
 | 28 | 181 | `1.96e-10` | NO | `[0, 0, 0, 0, 0, 0, 86, 9]` |  | [LL24](@cite) |
 | 28 | 184 | `5.00e-11` | NO | `[0, 0, 0, 0, 0, 0, 87, 10]` |  | [LL24](@cite) |
 | 28 | 187 | `5.93e-11` | PO | `[0, 0, 0, 0, 0, 0, 89, 9]` |  | [LL24](@cite) |
-| 28 | 190 | `1.20e-11` | PO | `[0, 0, 0, 0, 0, 0, 90, 10]` |  | [LL24](@cite) |
+| 28 | 190 | `3.85e-58` | PO | `[1, 9, 27, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 28 | 205 | `9.53e-13` | PO | `[0, 0, 0, 0, 0, 0, 98, 9]` |  | [LL24](@cite) |
 | 28 | 208 | `7.09e-13` | PO | `[0, 0, 0, 0, 0, 0, 99, 10]` |  | [LL24](@cite) |
 | 28 | 211 | `1.99e-13` | NO | `[0, 0, 0, 0, 0, 0, 101, 9]` |  | [LL24](@cite) |
@@ -559,7 +559,7 @@ Quality markers:
 | 31 | 222 | `2.67e-10` | PO | `[0, 0, 0, 0, 0, 0, 106, 10]` |  | [LL24](@cite) |
 | 31 | 225 | `2.82e-10` | PO | `[0, 0, 0, 0, 0, 0, 107, 11]` |  | [LL24](@cite) |
 | 31 | 228 | `4.70e-10` | PO | `[0, 0, 0, 0, 0, 0, 109, 10]` |  | [LL24](@cite) |
-| 31 | 231 | `2.10e-12` | PO | `[0, 0, 0, 0, 0, 0, 110, 11]` |  | [LL24](@cite) |
+| 31 | 231 | `2.05e-57` | PO | `[0, 11, 33, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 31 | 234 | `3.40e-11` | PO | `[0, 0, 0, 0, 0, 0, 112, 10]` |  | [LL24](@cite) |
 | 31 | 237 | `3.25e-12` | PO | `[0, 0, 0, 0, 0, 0, 113, 11]` |  | [LL24](@cite) |
 | 31 | 240 | `3.64e-12` | PO | `[0, 0, 0, 0, 0, 0, 115, 10]` |  | [LL24](@cite) |
@@ -587,7 +587,7 @@ Quality markers:
 | 34 | 267 | `6.08e-09` | PO | `[0, 0, 0, 0, 0, 0, 128, 11]` |  | [LL24](@cite) |
 | 34 | 270 | `1.83e-10` | PO | `[0, 0, 0, 0, 0, 0, 129, 12]` |  | [LL24](@cite) |
 | 34 | 273 | `4.92e-10` | PO | `[0, 0, 0, 0, 0, 0, 131, 11]` |  | [LL24](@cite) |
-| 34 | 276 | `3.24e-11` | PO | `[0, 0, 0, 0, 0, 0, 132, 12]` |  | [LL24](@cite) |
+| 34 | 276 | `8.01e-57` | PO | `[0, 12, 40, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 34 | 279 | `2.38e-11` | PO | `[0, 0, 0, 0, 0, 0, 134, 11]` |  | [LL24](@cite) |
 | 34 | 282 | `9.12e-12` | PO | `[0, 0, 0, 0, 0, 0, 135, 12]` |  | [LL24](@cite) |
 | 34 | 285 | `3.94e-12` | PO | `[0, 0, 0, 0, 0, 0, 137, 11]` |  | [LL24](@cite) |
@@ -613,7 +613,7 @@ Quality markers:
 | 37 | 334 | `6.03e-12` | NO | `[0, 0, 0, 0, 0, 0, 161, 12]` |  | [LL24](@cite) |
 | 38 | 262 | `1.53e-55` | PO | `[0, 0, 0, 0, 0, 0, 0, 262]` |  | [LL24](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
 | 38 | 319 | `1.44e-10` | NO | `[0, 0, 0, 0, 0, 0, 153, 13]` |  | [LL24](@cite) |
-| 38 | 325 | `6.23e-11` | NO | `[0, 0, 0, 0, 0, 0, 156, 13]` |  | [LL24](@cite) |
+| 38 | 325 | `7.71e-56` | NO | `[1, 12, 48, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 38 | 328 | `4.98e-11` | NO | `[0, 0, 0, 0, 0, 0, 158, 12]` |  | [LL24](@cite) |
 | 38 | 331 | `2.42e-11` | NO | `[0, 0, 0, 0, 0, 0, 159, 13]` |  | [LL24](@cite) |
 | 38 | 337 | `1.42e-11` | NO | `[0, 0, 0, 0, 0, 0, 162, 13]` |  | [LL24](@cite) |
@@ -626,7 +626,7 @@ Quality markers:
 | 39 | 360 | `3.91e-11` | NO | `[0, 0, 0, 0, 0, 0, 173, 14]` |  | [LL24](@cite) |
 | 40 | 290 | `4.66e-55` | PI | `[0, 0, 0, 0, 0, 0, 0, 290]` |  | [LL24](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
 | 40 | 348 | `4.15e-10` | NO | `[0, 0, 0, 0, 0, 0, 0, 348]` |  | [LL24](@cite) |
-| 40 | 351 | `2.67e-10` | NO | `[0, 0, 0, 0, 0, 0, 169, 13]` |  | [LL24](@cite) |
+| 40 | 351 | `7.50e-55` | NO | `[0, 13, 52, 0, 0, 0, 0, 0]` |  | [LL24](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat, stored with 64 digits) |
 | 40 | 363 | `2.00e-12` | NO | `[0, 0, 0, 0, 0, 0, 175, 13]` |  | [LL24](@cite) |
 | 41 | 304 | `7.48e-55` | PI | `[0, 0, 0, 0, 0, 0, 0, 304]` |  | [LL24](@cite) (refined in 256-bit BigFloat, stored with 64 digits) |
 | 41 | 369 | `5.64e-10` | PO | `[0, 0, 0, 0, 0, 0, 178, 13]` |  | [LL24](@cite) |

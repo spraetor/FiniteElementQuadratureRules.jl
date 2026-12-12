@@ -26,7 +26,8 @@ not exported; a summary of all failures is printed at the end.
 Each candidate passed to `filter`'s caller and to `chooser` is a `NamedTuple` with the
 fields `qr` (the transformed `QuadratureRule`), `reference` (the bib entry of the
 source of the coefficients), `original` (vector of bib entries of the original
-publications, possibly empty), `note` (a string or `nothing`), and `path`.
+publications, possibly empty), `note` (a string or `nothing`), `symmetric` (see
+[`isFullySymmetric`](@ref)), and `path`.
 For backwards compatibility `candidate[1]` is the quadrature rule.
 
 The templates receive per rule, in addition to the fields of `Dict(qr)`:
@@ -34,6 +35,8 @@ The templates receive per rule, in addition to the fields of `Dict(qr)`:
 - `rule["original"]`: vector of formatted original publications. It is empty if
   unknown, or if the original publication is the same as `reference`.
 - `rule["note"]`: free-text note, or `nothing`
+- `rule["properties"]` additionally contains `"symmetric"` or `"asymmetric"` on simplices
+  and cubes (see [`isFullySymmetric`](@ref))
 - `rule["reference_key"]`, `rule["original_keys"]`: the corresponding bibtex keys
 
 Keyword arguments:
@@ -76,8 +79,8 @@ function generate(
     return BibInternal.Entry(key, Dict("_type" => "misc"))
   end
 
-  Candidate = NamedTuple{(:qr, :reference, :original, :note, :path),
-                         Tuple{QuadratureRule, BibInternal.Entry, Vector{BibInternal.Entry}, Union{Nothing,String}, String}}
+  Candidate = NamedTuple{(:qr, :reference, :original, :note, :symmetric, :path),
+                         Tuple{QuadratureRule, BibInternal.Entry, Vector{BibInternal.Entry}, Union{Nothing,String}, Bool, String}}
   qrs = Dict{Symbol, Vector{Candidate}}()
   for Domain in Base.uniontypes(FiniteElementQuadratureRules.AllDomains)
     qrs[Symbol(Domain)] = Candidate[]
@@ -113,7 +116,8 @@ function generate(
         reference = rule_reference(data)
         original = [lookup(key) for key in original_references(data)]
         note = haskey(data, "note") && !isnothing(data["note"]) ? string(data["note"]) : nothing
-        push!(qrs[Symbol(domaintype(qr))], (qr = qr, reference = lookup(reference), original = original, note = note, path = path))
+        push!(qrs[Symbol(domaintype(qr))], (qr = qr, reference = lookup(reference), original = original, note = note,
+          symmetric = isFullySymmetric(qr) === true, path = path))
       end
     end
   end
@@ -158,6 +162,12 @@ function generate(
     data["original_keys"] = String[e.id for e in original]
     data["reference_key"] = rule.reference.id
     data["note"] = rule.note
+    # mark the symmetry in the property list: "symmetric" (invariant under all
+    # renumberings of the vertices) or "asymmetric"; nothing for prisms and pyramids
+    symmetric = isFullySymmetric(rule.qr)
+    if !isnothing(symmetric)
+      data["properties"] = vcat(data["properties"], symmetric ? "symmetric" : "asymmetric")
+    end
     data
   end
   passmissing(f) = rule -> ismissing(rule) ? rule : f(rule)
