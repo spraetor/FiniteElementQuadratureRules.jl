@@ -1,0 +1,54 @@
+name: Generated
+# Regenerates generated/ from the whole rule database and compares it with the tracked
+# files. This is slow (about 30 min: every rule is verified in BigFloat), so it only
+# runs when something that can change the generated output has changed, or by hand.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'rules/compact/**'
+      - 'src/**'
+      - 'ext/**'
+      - 'generated/**'
+      - 'references.bib'
+      - 'Project.toml'
+      - 'test/export/Project.toml'
+      - 'test/golden/check_generated.jl'
+      - '.github/workflows/Generated.yml'
+  pull_request:
+    paths:
+      - 'rules/compact/**'
+      - 'src/**'
+      - 'ext/**'
+      - 'generated/**'
+      - 'references.bib'
+      - 'Project.toml'
+      - 'test/export/Project.toml'
+      - 'test/golden/check_generated.jl'
+      - '.github/workflows/Generated.yml'
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ startsWith(github.ref, 'refs/pull/') }}
+jobs:
+  generated:
+    name: Check that generated/ is up to date
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1'
+      - uses: julia-actions/cache@v3
+      - name: Regenerate and compare
+        shell: julia --project=test/export --color=yes {0}
+        run: |
+          using Pkg
+          Pkg.instantiate()
+          include(joinpath(ENV["GITHUB_WORKSPACE"], "test", "golden", "check_generated.jl"))
+          check_generated() || exit(1)
