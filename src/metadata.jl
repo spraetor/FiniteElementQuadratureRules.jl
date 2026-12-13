@@ -1,8 +1,6 @@
-"""
-Fields of a rule file that are derived from, or define, the numerical rule itself.
-Every other field (for example `original`, `note`, or project-specific keys) is
-metadata that has to be carried along unchanged when a rule is re-written.
-"""
+# Fields of a rule file that are derived from, or define, the numerical rule itself.
+# Every other field (for example `original`, `note`, or project-specific keys) is
+# metadata that has to be carried along unchanged when a rule is re-written.
 const RULE_DATA_FIELDS = (
   "reference", "region", "dim", "degree", "quality", "accuracy",
   "properties", "coordinates", "weights", "orbits", "positions",

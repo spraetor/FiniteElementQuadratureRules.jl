@@ -217,6 +217,21 @@ function _write_yaml_extra_fields(io::IO, data::AbstractDict, written::AbstractS
   end
 end
 
+"""
+    write_file(file, data::AbstractDict)
+    write_file(file, qr::QuadratureRule; reference="unknown", original=nothing, note=nothing, precision=50, extra_fields=Dict())
+    write_file(file, cqr::CompactQuadratureRule; reference="unknown", original=nothing, note=nothing, precision=32, extra_fields=Dict())
+    write_file(file, cqr::CompactQuadratureRuleWithWeights; reference="unknown", original=nothing, note=nothing, precision=50, extra_fields=Dict())
+
+Write a quadrature rule to a YAML rule file. A rule is first converted with `Dict`,
+printing coordinates, positions and weights with `precision` digits.
+
+- `reference`: bibtex key of the publication the coefficients are taken from
+- `original`: bibtex key(s) of the original publication(s) of the rule
+- `note`: free-text note
+- `extra_fields`: further fields written unchanged, e.g. the result of
+  [`metadata_fields`](@ref) when a rule file is re-written
+"""
 function write_file(file::AbstractString, data::AbstractDict)
   written = Set{String}()
   open(file, "w") do io

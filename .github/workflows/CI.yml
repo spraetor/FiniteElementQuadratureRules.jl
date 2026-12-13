@@ -65,7 +65,7 @@ jobs:
         run: |
           using Pkg
           Pkg.instantiate()
-          include("test/export/runtests.jl")
+          include(joinpath(ENV["GITHUB_WORKSPACE"], "test", "export", "runtests.jl"))
   docs:
     name: Documentation
     runs-on: ubuntu-latest
