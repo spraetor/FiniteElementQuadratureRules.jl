@@ -1,4 +1,5 @@
 using StaticArrays: SVector
+using Random: Random, shuffle
 
 @testset "Triangle symmetry orbits" begin
   orbits = symmetryOrbits(Float64, Triangle())
@@ -57,4 +58,50 @@ end
   p = SVector(0.2, -0.3, 0.4)
   @test expand(orbits[8], p) == [SVector(0.2, -0.3, 0.4)]
   @test compact(orbits[8], p) == (0.2, -0.3, 0.4)
+end
+
+# Random, distinct orbit parameters for which all orbit points lie inside the domain
+# and the orbit is not degenerate.
+function _orbit_params(rng, ::Type{T}, Ω, k, n) where {T}
+  r = sort(T(1)/20 .+ T(3)/20 .* rand(rng, T, n))        # barycentric values in (0.05, 0.2)
+  if Ω isa Union{Line,Quadrilateral,Hexahedron}
+    r = T(1)/10 .+ T(8)/10 .* rand(rng, T, n)            # Cartesian values in (0.1, 0.9)
+  elseif Ω isa Prism && n >= 1 && k in (2, 4, 6)
+    r[end] = T(1)/10 + T(8)/10 * rand(rng, T)            # axial coordinate
+  elseif Ω isa Pyramid
+    r[end] = -T(1)/2 + T(6)/10 * rand(rng, T)            # height in (-0.5, 0.1)
+  end
+  return r
+end
+
+_sameset(A, B, tol) = length(A) == length(B) &&
+  all(any(maximum(abs, a - b) <= tol for b in B) for a in A)
+
+@testset "compact ∘ expand round trip ($T)" for T in (Float64, BigFloat)
+  rng = Random.MersenneTwister(42)
+  tol = sqrt(eps(T))
+  for Ω in (Point(), Line(), Triangle(), Quadrilateral(), Tetrahedron(), Hexahedron(), Prism(), Pyramid())
+    for (k, so) in enumerate(symmetryOrbits(T, Ω)), _ in 1:5
+      params = _orbit_params(rng, T, Ω, k, args(so))
+      points = collect(expand(so, params))
+      # every point of the orbit must give parameters that reproduce the whole orbit
+      for x in points
+        @test _sameset(collect(expand(so, collect(compact(so, x)))), points, tol)
+      end
+    end
+  end
+end
+
+@testset "Orbit detection with arbitrary point order" begin
+  rng = Random.MersenneTwister(7)
+  sos = symmetryOrbits(Float64, Hexahedron())
+  points = shuffle(rng, collect(expand(sos[5], [0.3, 0.7])))   # orbit (a,b,0), issue #12
+  detected = detectSymmetryOrbits(Hexahedron(), points)
+  @test detected.orbits == [0, 0, 0, 0, 1, 0, 0, 0]
+  @test sort(detected.positions) ≈ [0.3, 0.7]
+
+  sos = symmetryOrbits(Float64, Tetrahedron())
+  points = shuffle(rng, collect(expand(sos[4], [0.1, 0.2])))   # orbit S211
+  detected = detectSymmetryOrbits(Tetrahedron(), points)
+  @test detected.orbits == [0, 0, 0, 1, 0]
 end
