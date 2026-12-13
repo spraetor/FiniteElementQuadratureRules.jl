@@ -21,7 +21,14 @@ end
 {%- else %}
 {%- let coordinates = rule["coordinates"], weights = rule["weights"] %}
 
-# Source: {{ rule["reference" ] }}
+{%- if isempty(rule["original"]) %}
+# Source: {{ rule["reference"] }}{% if !isnothing(rule["note"]) %}  [{{ rule["note"] }}]{% end %}
+{%- else %}
+{%- for (k,orig) in enumerate(rule["original"]) %}
+# {% if k == 1 %}Rule from: {% else %}           {% end %}{{ orig }}
+{%- end %}
+# Coefficients from: {{ rule["reference"] }}{% if !isnothing(rule["note"]) %}  [{{ rule["note"] }}]{% end %}
+{%- end %}
 function {{ domain }}QuadRule(::Type{T}, degree::Val{ {{ degree }} }) where {T<:Real}
   {{ domain }}QuadRule({{ degree }},
   #= points =# [

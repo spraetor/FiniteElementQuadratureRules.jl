@@ -1,4 +1,5 @@
 reference: 'ZCL09'
+original: ['Dun85b']
 region: 'simplex'
 dim: 2
 degree: 8

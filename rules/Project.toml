@@ -1,0 +1,10 @@
+[deps]
+FiniteElementQuadratureRules = "71eef4e9-2bb4-491b-8481-b9d297660189"
+MultiFloats = "bdf0d083-296b-4888-a5b6-7498122e68a5"
+YAML = "ddb6d928-2868-570f-bddf-ab3f9cf99eb6"
+
+[sources]
+FiniteElementQuadratureRules = {path = ".."}
+
+[compat]
+julia = "1.11"

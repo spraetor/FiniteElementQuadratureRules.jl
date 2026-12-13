@@ -222,6 +222,58 @@ let
   end
 end
 
+@testset "Attribution round trip" begin
+  cqr = CompactQuadratureRuleWithWeights(tri, 1, [0,1,0], F[0.0], F[1/3])
+  mktempdir() do dir
+    # without `original`: no attribution fields are written
+    path = joinpath(dir, "plain.yml")
+    write_file(path, cqr; reference="TEST")
+    data = YAML.load_file(path)
+    @test !haskey(data, "original")
+    @test !haskey(data, "note")
+    @test original_references(data) == String[]
+    @test rule_reference(data) == "TEST"
+
+    path2 = joinpath(dir, "plain2.yml")
+    rule = CompactQuadratureRuleWithWeights(BigFloat, data)
+    write_file(path2, rule; reference=rule_reference(data), extra_fields=metadata_fields(data))
+    @test read(path, String) == read(path2, String)
+
+    # with `original`, `note`, and an unknown key
+    path = joinpath(dir, "attributed.yml")
+    write_file(path, cqr; reference="TEST", original=["Str71", "LJ75"], note="refined",
+      extra_fields=Dict("custom" => "keep me"))
+    text = read(path, String)
+    @test startswith(text, "reference: 'TEST'\noriginal: ['Str71', 'LJ75']\nnote: 'refined'\n")
+    data = YAML.load_file(path)
+    @test original_references(data) == ["Str71", "LJ75"]
+    @test data["note"] == "refined"
+    @test data["custom"] == "keep me"
+    @test metadata_fields(data) == Dict{String,Any}("original" => ["Str71", "LJ75"], "note" => "refined", "custom" => "keep me")
+
+    # read -> write keeps all metadata, byte for byte
+    path2 = joinpath(dir, "attributed2.yml")
+    rule = CompactQuadratureRuleWithWeights(BigFloat, data)
+    write_file(path2, rule; reference=rule_reference(data), extra_fields=metadata_fields(data))
+    @test read(path, String) == read(path2, String)
+
+    # same for compact rules without weights
+    cqr2 = CompactQuadratureRule(tri, 1, [0,1,0], F[0.0])
+    path3 = joinpath(dir, "noweights.yml")
+    write_file(path3, cqr2; reference="TEST", original="Str71")
+    data3 = YAML.load_file(path3)
+    @test original_references(data3) == ["Str71"]
+    path4 = joinpath(dir, "noweights2.yml")
+    write_file(path4, CompactQuadratureRule(BigFloat, data3); reference=rule_reference(data3), extra_fields=metadata_fields(data3))
+    @test read(path3, String) == read(path4, String)
+
+    # an explicit empty `original` removes the field
+    path5 = joinpath(dir, "removed.yml")
+    write_file(path5, rule; reference="TEST", original=String[], extra_fields=metadata_fields(data))
+    @test !haskey(YAML.load_file(path5), "original")
+  end
+end
+
 let
   # Solver kwargs should be forwarded to the selected LM constructor.
   cqr = CompactQuadratureRule(tri, 1, [0,1,0], F[0.0])
@@ -309,4 +361,46 @@ let domain = Hexahedron()
        7.58786910639328146269e-01 ])
   qr = expand(cqr)
   test_quadrature_rule(qr)
+end
+
+@testset "refine" begin
+  setprecision(BigFloat, 256) do
+    # symmetric 7-point degree-5 rule, positions given to 10 digits only
+    cqr = CompactQuadratureRule(tri, 5, [1,2,0], BigFloat[big"1.012865073e-01", big"4.701420641e-01"])
+    @test quadratureAccuracy(expand(cqr)) > big"1e-12"
+    r = refine(cqr)
+    @test r isa CompactQuadratureRuleWithWeights
+    @test quadratureAccuracy(expand(r)) < big"1e-70"
+    @test maximum(abs.(r.positions .- cqr.positions)) < big"1e-9"
+
+    # tetrahedron: checks the integral constants of the tetrahedron basis
+    cqr = CompactQuadratureRule(Tetrahedron(), 5, [0,2,1,0],
+      BigFloat[big"3.108859193e-01", big"9.273525031e-02", big"4.550370413e-02"])
+    r = refine(cqr)
+    @test quadratureAccuracy(expand(r)) < big"1e-70"
+    @test abs(sum(expand(r).weights) - big(4)/3) < big"1e-70"
+
+    # general points (identity orbits) store all barycentric coordinates; the redundant
+    # coordinate must not make the Gauss–Newton system singular
+    data = YAML.load_file(joinpath(@__DIR__, "..", "rules", "compact", "LL24", "triangle", "gauss", "gauss_3-4.yml"))
+    rounded(v) = BigFloat[round(parse(BigFloat, x); digits=10) for x in v]
+    cqr = CompactQuadratureRuleWithWeights(tri, 3, data["orbits"], rounded(data["positions"]), rounded(data["weights"]))
+    @test quadratureAccuracy(expand(cqr)) > big"1e-12"
+    r = refine(cqr)
+    @test quadratureAccuracy(expand(r)) < big"1e-60"
+    @test maximum(maximum(abs, p - q) for (p, q) in zip(expand(r).points, expand(cqr).points)) < big"1e-8"
+  end
+end
+
+@testset "isFullySymmetric" begin
+  # S21 orbit: invariant under all permutations of the vertices
+  sym = expand(CompactQuadratureRule(tri, 2, [0,1,0], [1/6]))
+  @test isFullySymmetric(sym)
+  # A3 orbit (rotations only) is not invariant under reflections
+  rot = expand(CompactQuadratureRuleWithWeights(tri, 1, [0,0,0,1,0,0,0,0], [0.2, 0.3], [1/3]))
+  @test !isFullySymmetric(rot)
+  # tetrahedron and cubes
+  @test isFullySymmetric(expand(CompactQuadratureRule(Tetrahedron(), 2, [0,1,0,0,0], [0.1381966011250105])))
+  @test isFullySymmetric(expand(CompactQuadratureRule(Quadrilateral(), 3, [0,0,1,0], [1/sqrt(3)])))
+  @test isnothing(isFullySymmetric(expand(CompactQuadratureRule(Prism(), 1, [1,0,0,0,0,0], Float64[]))))
 end

@@ -1,4 +1,5 @@
 reference: 'WV15'
+original: ['Dun85b']
 region: 'simplex'
 dim: 2
 degree: 9

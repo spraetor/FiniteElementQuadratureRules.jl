@@ -47,6 +47,25 @@ jobs:
           files: lcov.info
           token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: false
+  export:
+    name: Export extension (generate DUNE headers)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1'
+      - uses: julia-actions/cache@v3
+      - name: Run export tests
+        shell: julia --project=test/export --color=yes {0}
+        run: |
+          using Pkg
+          Pkg.instantiate()
+          include(joinpath(ENV["GITHUB_WORKSPACE"], "test", "export", "runtests.jl"))
   docs:
     name: Documentation
     runs-on: ubuntu-latest

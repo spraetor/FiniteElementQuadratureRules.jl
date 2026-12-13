@@ -7,14 +7,7 @@ const DEFAULT_ACCURACY_THRESHOLD = big"1e-20"
 const DEFAULT_OPT_TOL = BigFloat(sqrt(eps(Float64)))
 const DEFAULT_CLOSE_ATOL = big"1e-8"
 const DEFAULT_CLOSE_RTOL = big"1e-8"
-const RESERVED_YAML_FIELDS = Set([
-  "reference", "region", "dim", "degree", "quality", "accuracy",
-  "properties", "coordinates", "weights", "orbits", "positions",
-])
-
-function _extra_yaml_fields(data::AbstractDict)
-  Dict{String,Any}(string(k) => v for (k, v) in pairs(data) if !(string(k) in RESERVED_YAML_FIELDS))
-end
+_extra_yaml_fields(data::AbstractDict) = metadata_fields(data)
 
 function _load_compact_rule(path::AbstractString, ::Type{T}=BigFloat) where {T<:Real}
   data = load_file(path)

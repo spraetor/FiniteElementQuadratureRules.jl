@@ -93,7 +93,8 @@ using FiniteElementQuadratureRules: _jacobi
     qr = expand(cqr)
     for degree in 0:4
       jac = JacobiPolySet(tet, degree)
-      @test jac.integrals ≈ map(f -> integrate(f, qr), jac.basis) atol=1e-11
+      # Float64 weights of a 236-point rule from a 680-function least-squares system
+      @test jac.integrals ≈ map(f -> integrate(f, qr), jac.basis) atol=1e-9
     end
   end
 
@@ -126,4 +127,35 @@ using FiniteElementQuadratureRules: _jacobi
   # at least verify the analytic constants stored in the Jacobi polyset.
   @test JacobiPolySet(Prism(), 0).integrals[1] ≈ 4*sqrt(2.0)
   @test JacobiPolySet(Pyramid(), 0).integrals[1] ≈ 16/3
+
+  # The polysets span all polynomials of total degree <= p, so they can verify rules
+  # without (full) symmetry.
+  for p in 0:6
+    @test length(JacobiPolySet(Line(), p).basis) == p + 1
+    for dom in (Triangle(), Quadrilateral())
+      @test length(JacobiPolySet(dom, p).basis) == binomial(p + 2, 2)
+    end
+    for dom in (Tetrahedron(), Hexahedron(), Prism(), Pyramid())
+      @test length(JacobiPolySet(dom, p).basis) == binomial(p + 3, 3)
+    end
+  end
+
+  # integral constants in the requested precision
+  setprecision(BigFloat, 256) do
+    @test abs(JacobiPolySet(BigFloat, Tetrahedron(), 0).integrals[1] - 4*sqrt(big(8))/3) < big"1e-70"
+    @test abs(JacobiPolySet(BigFloat, Triangle(), 0).integrals[1] - 2*sqrt(big(2))) < big"1e-70"
+  end
+
+  # An asymmetric point set must be detected even if it is exact for the
+  # symmetric part of the basis: shift one point of the 7-point degree-5 rule.
+  let
+    cqr = CompactQuadratureRuleWithWeights(Triangle(), 5, [1,2,0],
+      [0.10128650732345633880098736191512, 0.47014206410511508977044120951345],
+      [0.225, 0.12593918054482715259568394550018, 0.13239415278850618073764938783315])
+    qr = expand(cqr)
+    @test testQuadratureRule(qr; tol=1e-12)
+    pts = copy(qr.points); pts[2] = pts[2] .+ 1e-3
+    bad = QuadratureRule(qr.ref, qr.degree, pts, qr.weights, qr.properties)
+    @test !testQuadratureRule(bad; tol=1e-6)
+  end
 end

@@ -8,7 +8,7 @@ exactly. The parameter `T` represents the number type to be used for the computa
 """
 function getWeights(::Type{T}, ref::ReferenceElement, degree::Integer, points::AbstractVector) where {T<:Real}
 
-  polyset = JacobiPolySet(domain(ref), degree)
+  polyset = JacobiPolySet(T, domain(ref), degree)
   A = Matrix{T}(undef, length(polyset.basis), length(points))
   b = Vector{T}(undef, length(polyset.basis))
 
@@ -88,7 +88,7 @@ Compute one quadrature weight per symmetry orbit for the given expanded quadratu
 weight per orbit rather than one weight per quadrature point.
 """
 function getOrbitWeights(::Type{T}, ref::ReferenceElement, degree::Integer, points::AbstractVector, orbits::AbstractVector) where {T<:Real}
-  polyset = JacobiPolySet(domain(ref), degree)
+  polyset = JacobiPolySet(T, domain(ref), degree)
   so = symmetryOrbits(T,domain(ref))
   nDifferentWeights = sum(orbits)
   A = Matrix{T}(undef, length(polyset.basis), nDifferentWeights)

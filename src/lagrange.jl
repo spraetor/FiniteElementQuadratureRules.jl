@@ -103,7 +103,7 @@ function _lagrange(domain::AbstractCube, k::Integer, x::AbstractVector{T}) where
     out = ones(T,len)
     for i in eachindex(out)
       for j in 1:dim
-        out[i] *= _bitisset(i,j) ? (one(T)+x[j])/2 : (one(T)-x[j])/2
+        out[i] *= _bitisset(i-1,j) ? (one(T)+x[j])/2 : (one(T)-x[j])/2
       end
     end
     SVector{len,T}(out)

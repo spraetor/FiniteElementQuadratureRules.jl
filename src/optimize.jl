@@ -99,3 +99,106 @@ function _residual(positions::AbstractVector{T}, params) where {T}
   w = A\b
   return A*w - b
 end
+
+
+"""
+    refine(cqr::CompactQuadratureRule, weights=getCompactWeights(cqr); maxiters=10, tol=nothing)
+    refine(cqr::CompactQuadratureRuleWithWeights; kwargs...)
+
+Refine an accurate compact rule to the full precision of its number type `T` by a
+Gauss–Newton iteration on the moment equations `∑ⱼ wⱼ ∑_{x ∈ orbitⱼ} φᵢ(x) = ∫φᵢ`,
+with the orbit positions and the orbit weights as unknowns.
+
+Each orbit depends only on its own (at most three) parameters, so the Jacobian is
+assembled orbit by orbit with central differences in the working precision. This is
+much cheaper than [`optimize`](@ref), which differentiates through a least-squares
+solve for the weights, but it needs a good starting point: each step roughly doubles
+the number of correct digits.
+
+Works with any real number type supported by the package, e.g. `BigFloat` or
+`MultiFloats.Float64x4`. Returns a `CompactQuadratureRuleWithWeights{Ω,T}`.
+"""
+function refine(cqr::CompactQuadratureRule{Ω,T}, weights::AbstractVector=getCompactWeights(cqr);
+                maxiters::Integer=10, tol=nothing) where {Ω,T}
+  domain, orbits = cqr.domain, cqr.orbits
+  tol = isnothing(tol) ? 100 * eps(T) : T(tol)
+  polyset = JacobiPolySet(T, domain, cqr.degree)
+  b = polyset.integrals
+  so = symmetryOrbits(T, domain)
+  basis = polyset.basis
+
+  # (orbit type, range of its parameters) for every orbit
+  blocks = Tuple{Int,UnitRange{Int}}[]
+  l = 1
+  for k in eachindex(orbits), _ in 1:orbits[k]
+    n = args(so[k])
+    push!(blocks, (k, l:l+n-1))
+    l += n
+  end
+  @assert l - 1 == length(cqr.positions)
+  @assert length(weights) == length(blocks)
+
+  orbitsum(k, r) = let pts = transformCoordinates(domain, expand(so[k], r))
+    T[sum(φ(x) for x in pts) for φ in basis]
+  end
+
+  # compact weights are stored relative to the domain (see `transformWeights`)
+  scale = transformWeights(domain, T[one(T)])[1]
+  p = T.(cqr.positions)
+  w = T.(weights) .* scale
+
+  # A general point of a simplex is stored by all its barycentric coordinates, which
+  # are not constrained to sum to one. That direction does not move the point, so the
+  # Jacobian would be singular: normalize these orbits and keep the first coordinate
+  # as a dependent variable.
+  dependent = falses(length(p))
+  if domain isa AbstractSimplex
+    for (k, rng) in blocks
+      λ = expand(so[k], view(p, rng))
+      length(λ) == 1 && length(rng) == length(λ[1]) || continue
+      x = transformCoordinates(domain, [SVector{length(rng),T}(p[rng])])[1]
+      p[rng] = collect(barycentricCoordinates(domain, x))
+      dependent[first(rng)] = true
+    end
+  end
+  free = findall(!, dependent)
+  column = zeros(Int, length(p))
+  column[free] = eachindex(free)
+  _onsimplex!(pp, rng) = if dependent[first(rng)]
+    pp[1] = one(T) - sum(@view pp[2:end])
+  end
+
+  np = length(free)
+  h = cbrt(eps(T))
+  for _ in 1:maxiters
+    A = reduce(hcat, [orbitsum(k, view(p, rng)) for (k, rng) in blocks])
+    F = A * w - b
+    maximum(abs, F) <= tol && break
+
+    J = zeros(T, length(b), np + length(w))
+    for (j, (k, rng)) in enumerate(blocks)
+      for c in rng
+        dependent[c] && continue
+        pp = p[rng]
+        pp[c - first(rng) + 1] += h
+        _onsimplex!(pp, rng)
+        fp = orbitsum(k, pp)
+        pp[c - first(rng) + 1] -= 2h
+        _onsimplex!(pp, rng)
+        fm = orbitsum(k, pp)
+        J[:, column[c]] = w[j] .* (fp .- fm) ./ (2h)
+      end
+      J[:, np + j] = A[:, j]
+    end
+    δ = J \ F
+    p[free] .-= δ[1:np]
+    w .-= δ[np+1:end]
+    for (_, rng) in blocks
+      _onsimplex!(view(p, rng), rng)
+    end
+  end
+  CompactQuadratureRuleWithWeights(domain, cqr.degree, copy(orbits), p, w ./ scale)
+end
+
+refine(cqr::CompactQuadratureRuleWithWeights; kwargs...) =
+  refine(CompactQuadratureRule(cqr.domain, cqr.degree, cqr.orbits, cqr.positions), cqr.weights; kwargs...)

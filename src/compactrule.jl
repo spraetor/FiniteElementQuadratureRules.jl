@@ -105,7 +105,7 @@ function getCompactWeights(cqr::CompactQuadratureRule{Ω,T}) where {Ω<:Abstract
 end
 
 
-function Base.Dict(cqr::CompactQuadratureRule; reference::String="unknown", precision::Int=32, extra_fields::AbstractDict=Dict())
+function Base.Dict(cqr::CompactQuadratureRule; reference::String="unknown", original=nothing, note=nothing, precision::Int=32, extra_fields::AbstractDict=Dict())
   qr = expand(cqr)
   positions = [@sprintf("%0.*e", precision, p) for p in cqr.positions]
   rounded = Dict(
@@ -126,12 +126,12 @@ function Base.Dict(cqr::CompactQuadratureRule; reference::String="unknown", prec
   data["accuracy"] = @sprintf("%0.*e", precision, rounded_accuracy)
   data["orbits"] = copy(cqr.orbits)
   data["positions"] = positions
-  data
+  _set_attribution!(data, original, note)
 end
 
 
-function write_file(file::AbstractString, cqr::CompactQuadratureRule; reference::String="unknown", precision::Integer=32, extra_fields::AbstractDict=Dict())
-  write_file(file, Dict(cqr; reference, precision, extra_fields))
+function write_file(file::AbstractString, cqr::CompactQuadratureRule; reference::String="unknown", original=nothing, note=nothing, precision::Integer=32, extra_fields::AbstractDict=Dict())
+  write_file(file, Dict(cqr; reference, original, note, precision, extra_fields))
 end
 
 """
@@ -226,7 +226,7 @@ function expand(cqr::CompactQuadratureRuleWithWeights{Ω,T}) where {Ω<:Abstract
 end
 
 
-function Base.Dict(cqr::CompactQuadratureRuleWithWeights; reference::String="unknown", precision::Int=50, extra_fields::AbstractDict=Dict())
+function Base.Dict(cqr::CompactQuadratureRuleWithWeights; reference::String="unknown", original=nothing, note=nothing, precision::Int=50, extra_fields::AbstractDict=Dict())
   qr = expand(cqr)
   positions = [@sprintf("%0.*e", precision, p) for p in cqr.positions]
   weights = [@sprintf("%0.*e", precision, w) for w in cqr.weights]
@@ -250,10 +250,10 @@ function Base.Dict(cqr::CompactQuadratureRuleWithWeights; reference::String="unk
   data["orbits"] = copy(cqr.orbits)
   data["positions"] = positions
   data["weights"] = weights
-  data
+  _set_attribution!(data, original, note)
 end
 
 
-function write_file(file::AbstractString, cqr::CompactQuadratureRuleWithWeights; reference::String="unknown", precision::Integer=50, extra_fields::AbstractDict=Dict())
-  write_file(file, Dict(cqr; reference, precision, extra_fields))
+function write_file(file::AbstractString, cqr::CompactQuadratureRuleWithWeights; reference::String="unknown", original=nothing, note=nothing, precision::Integer=50, extra_fields::AbstractDict=Dict())
+  write_file(file, Dict(cqr; reference, original, note, precision, extra_fields))
 end

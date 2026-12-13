@@ -1,7 +1,8 @@
 reference: 'LJ75'
+original: ['Str71']
 region: 'simplex'
 dim: 2
-degree: 2
+degree: 3
 quality: 'NI'
 accuracy: '2.82842712474619029094924371747766e-33'
 orbits: [1, 1, 0, 0]

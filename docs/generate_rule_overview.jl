@@ -32,6 +32,12 @@ function _format_rule_reference(reference::AbstractString)
   return "[$key](@cite)"
 end
 
+function _format_original(original::AbstractVector, reference::AbstractString)
+  keys = [k for k in original if k != reference]
+  isempty(keys) && return ""
+  join((_format_rule_reference(k) for k in keys), ", ")
+end
+
 function _format_orbits(data::Dict)
   haskey(data, "orbits") || return "-"
   "[" * join(string.(data["orbits"]), ", ") * "]"
@@ -65,8 +71,8 @@ function _write_domain_page(
     end
 
     println(io)
-    println(io, "| Degree | Points | Accuracy | Quality | Orbits | Reference |")
-    println(io, "| ---: | ---: | ---: | :---: | :--- | :--- |")
+    println(io, "| Degree | Points | Accuracy | Quality | Orbits | Original | Reference |")
+    println(io, "| ---: | ---: | ---: | :---: | :--- | :--- | :--- |")
     for entry in domain_entries
       println(
         io,
@@ -75,7 +81,10 @@ function _write_domain_page(
         "` | $(entry.quality) | `",
         _markdown_escape(entry.orbits),
         "` | ",
+        _format_original(entry.original, entry.reference),
+        " | ",
         _format_rule_reference(entry.reference),
+        isnothing(entry.note) ? "" : " ($(_markdown_escape(entry.note)))",
         " |",
       )
     end
@@ -102,7 +111,7 @@ function generate_rule_overview(in_dir::AbstractString, out_dir::AbstractString)
       println("Parsing '$(path)'")
       data, qr = _read_rule_file(path)
       D = Symbol(domaintype(qr))
-      reference = haskey(data, "reference") ? string(data["reference"]) : "unknown"
+      reference = rule_reference(data)
       push!(entries[D], (
         degree = qr.degree,
         points = length(qr),
@@ -110,6 +119,8 @@ function generate_rule_overview(in_dir::AbstractString, out_dir::AbstractString)
         quality = string(getQuality(qr)),
         orbits = _format_orbits(data),
         reference = reference,
+        original = original_references(data),
+        note = haskey(data, "note") && !isnothing(data["note"]) ? string(data["note"]) : nothing,
         path = relpath(path, in_dir),
       ))
     end
