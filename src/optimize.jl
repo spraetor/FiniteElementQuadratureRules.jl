@@ -50,22 +50,16 @@ end
 
 _nonlinear_solver(::Type, solver; solver_kwargs...) = solver
 
-function optimize(qr::CompactQuadratureRuleWithWeights; kwargs...)
-  optimize(CompactQuadratureRule(qr.domain, qr.degree, qr.orbits, qr.positions); kwargs...)
-end
-
-
 """
-  optimize(qr::CompactQuadratureRuleWithWeights)
+    optimize(qr::CompactQuadratureRuleWithWeights; kwargs...)
 
 Optimize the position of the quadrature points given as symmetric orbits in the
 compact rule, by minimizing the quadrature residual on a set of polynomial basis
-functions. We use basis functions and their integrals given by a `JacobiPolySet`.
+functions. The given weights are not used: they are recomputed by a least-squares
+solve in every residual evaluation, see [`optimize`](@ref).
 """
-# Restrict the arguments given by the vector `r` to the valid range for the
-# symmetry orbit `so`.
-function _clamporbit(so::SymmetryOrbit, r::AbstractVector)
-  return r # TODO
+function optimize(qr::CompactQuadratureRuleWithWeights; kwargs...)
+  optimize(CompactQuadratureRule(qr.domain, qr.degree, qr.orbits, qr.positions); kwargs...)
 end
 
 # Compute the quadrature residual given by `A_ij * w_j - b_i` with

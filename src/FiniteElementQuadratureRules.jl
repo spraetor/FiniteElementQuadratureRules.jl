@@ -39,7 +39,6 @@ include("quadraturerule.jl")
 include("test.jl")
 include("transform.jl")
 include("compactrule.jl")
-include("generate.jl")
 include("integrate.jl")
 include("properties.jl")
 include("optimize.jl")
@@ -49,7 +48,7 @@ export AbstractCube, AbstractDomain, AbstractGeometry, AbstractSimplex, AffineGe
   CompactQuadratureRuleWithWeights, Hexahedron, JacobiPolySet, LagrangePolySet, Line,
   MonomialPolySet, MultiLinearGeometry, Point, Prism, Pyramid, QuadratureRule,
   Quadrilateral, ReferenceElement, SymmetryOrbit, Tetrahedron, Triangle
-export args, isFullySymmetric, barycentricCoordinates, canonical, compact, coordinates, ctype, default_chooser, dimension, domain, domaintype, duneReferenceElement, expand, expandall,
+export args, isFullySymmetric, barycentricCoordinates, canonical, compact, coordinates, ctype, default_chooser, dimension, domain, domaintype, duneReferenceElement, expand,
   detectSymmetryOrbits, facets, generate, generate_rule_overview, getCompactWeights, getOrbitWeights, getProperties, getQuality, getWeights, integrate, isInside, isPositive, isPI,
   metadata_fields, optimize, original_references, refine, position, quadratureAccuracy, region, rule_reference, symmetryOrbits, testQuadratureRule, testWeights, transform,
   vertices, volume, write_file
