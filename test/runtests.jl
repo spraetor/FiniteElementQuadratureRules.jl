@@ -6,6 +6,7 @@ using Test
     include("compactrule.jl")
     include("domain.jl")
     include("geometry.jl")
+    include("golden.jl")
     include("jacobi.jl")
     include("polyset.jl")
     include("quadraturerule.jl")

@@ -15,6 +15,8 @@ using BibFormatter, BibInternal, BibParser, OteraEngine
 
 const ROOT = joinpath(@__DIR__, "..")
 const RULES = joinpath(ROOT, "rules", "compact")
+# Output directory; `test/golden/check_generated.jl` redirects it to a temporary directory.
+const OUT = get(ENV, "FEQR_GENERATED_DIR", @__DIR__)
 
 # Points closer to the boundary than `MARGIN` (in barycentric coordinates) count as
 # boundary points: such a rule is a boundary rule up to rounding of the published data.
@@ -31,8 +33,8 @@ function isDUNE_rule(qr)
   qr.degree > maxdeg || isFullySymmetric(qr) === true
 end
 
-generate(joinpath(ROOT, "ext", "dune.templ.hh"), RULES, joinpath(@__DIR__, "dune");
+generate(joinpath(ROOT, "ext", "dune.templ.hh"), RULES, joinpath(OUT, "dune");
   refOut = duneReferenceElement, filter = isDUNE_rule, precision = 64)
 
-generate(joinpath(ROOT, "ext", "julia.templ.jl"), RULES, joinpath(@__DIR__, "julia");
+generate(joinpath(ROOT, "ext", "julia.templ.jl"), RULES, joinpath(OUT, "julia");
   filter = isDUNE_rule, precision = 64)
