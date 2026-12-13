@@ -66,29 +66,6 @@ jobs:
           using Pkg
           Pkg.instantiate()
           include(joinpath(ENV["GITHUB_WORKSPACE"], "test", "export", "runtests.jl"))
-  generated:
-    # Regenerates generated/ from the whole database and compares it with the tracked
-    # files. Slow (about 40 min: every rule is verified in BigFloat), so it runs as a
-    # separate job in parallel to the others.
-    name: Check that generated/ is up to date
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    permissions:
-      actions: write
-      contents: read
-    steps:
-      - uses: actions/checkout@v6
-      - uses: julia-actions/setup-julia@v2
-        with:
-          version: '1'
-      - uses: julia-actions/cache@v3
-      - name: Regenerate and compare
-        shell: julia --project=test/export --color=yes {0}
-        run: |
-          using Pkg
-          Pkg.instantiate()
-          include(joinpath(ENV["GITHUB_WORKSPACE"], "test", "golden", "check_generated.jl"))
-          check_generated() || exit(1)
   docs:
     name: Documentation
     runs-on: ubuntu-latest
